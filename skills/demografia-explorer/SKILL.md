@@ -1,6 +1,12 @@
 ---
 name: demografia-explorer
 description: Esplora e interroga demo.istat.it (ISTAT, "Demografia in cifre") tramite la CLI `opendemografia`. Usa questa skill per dati demografici italiani a dettaglio comunale — popolazione residente, stranieri per cittadinanza o paese di nascita, bilanci demografici mensili, nascite, decessi, matrimoni, unioni civili, permessi di soggiorno, previsioni della popolazione — e per capire se un certo dato esiste, a che dettaglio territoriale e da quale anno.
+license: MIT
+compatibility: Richiede la CLI `opendemografia` (uv tool install opendemografia) e accesso a internet verso demo.istat.it
+metadata:
+  author: aborruso
+  version: "0.1.0"
+  repository: https://github.com/aborruso/opendemografia
 ---
 
 # demografia-explorer
@@ -119,7 +125,8 @@ Stessi numeri, schemi diversi: non scrivere codice che li tratta come intercambi
 ## Quando **non** usare questa CLI
 
 Se il dato è servito bene da SDMX, usa **`opensdmx`**: è lo standard aperto e porta metadati
-propri. Vedi `docs/sdmx-overlap.md` nel repo per la mappa tavola ↔ dataflow, che si accumula
+propri. La mappa tavola ↔ dataflow sta in
+[`docs/sdmx-overlap.md`](https://github.com/aborruso/opendemografia/blob/main/docs/sdmx-overlap.md), e si accumula
 man mano che le tavole vengono verificate.
 
 Il caso in cui questa CLI vince nettamente è `RCS`: il dataflow SDMX municipale equivalente
