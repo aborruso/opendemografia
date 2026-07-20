@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="it">
+    <head>
+        <!-- Include 1: font/CSS/Javascript comuni -->
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"> 
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css">
+        <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.1/themes/base/jquery-ui.css">
+        <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script type="text/javascript" src="https://code.jquery.com/ui/1.13.1/jquery-ui.min.js"></script>
+        <link rel="stylesheet" href="../css/demo-def01.css">
+        <!-- Include 1: FINE -->
+        <!-- CSS e script per l'applicazione -->
+        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.25/css/jquery.dataTables.min.css"/>
+        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/1.7.1/css/buttons.dataTables.min.css"/>
+        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/responsive/2.2.8/css/responsive.dataTables.min.css"/>
+        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/keytable/2.6.2/css/keyTable.dataTables.min.css"/>
+        <script type="text/javascript" src="https://cdn.datatables.net/1.10.25/js/jquery.dataTables.min.js"></script>
+        <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.7.1/js/dataTables.buttons.min.js"></script>
+        <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.colVis.min.js"></script>
+        <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.html5.min.js"></script>
+        <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.print.min.js"></script>
+        <script type="text/javascript" src="https://cdn.datatables.net/responsive/2.2.8/js/dataTables.responsive.min.js"></script>
+        <script type="text/javascript" src="https://cdn.datatables.net/keytable/2.6.2/js/dataTables.keyTable.min.js"></script>
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.6.0/jszip.min.js"></script>
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.66/pdfmake.min.js"></script>
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.66/vfs_fonts.js"></script>
+        <script src="./navigazione.js"></script>
+        <!-- Include 2: font/CSS/Javascript personalizzati -->
+        <link rel="stylesheet" href="../css/modulare.css"/>
+        <script src="./cdq.js"></script>
+        <script src="./cerca.js"></script>
+        <!-- Include 2: FINE -->
+        <title>Ricerca</title>
+    </head>
+    <body class="app">
+        <div class="w3-container w3-card-4 full-height"><!-- Container e card esterna -->
+                <!-- Intestazione -->
+                <header id="header" class="w3-row w3-padding">
+                    <a class="skip-link" href='#main'>Vai ai contenuti</a>
+                    <nav id="headernav" class="w3-bar">
+                        <div class="w3-bar-item w3-right w3-border-left">
+                            <a href="?i=CDQ&a=2002&l=en" lang="en" title="English version" class="linkhead" aria-label="Go to the English version">EN</a>
+                        </div>
+                        <div class="w3-bar-item w3-right w3-border-left w3-istat-red linkhead" aria-hidden="true">
+                            IT
+                        </div>
+                        <div class="w3-bar-item w3-right w3-border-left">
+                            <a href="https://www.istat.it/it/note-legali" class="linkhead">Note legali</a>
+                        </div>
+                        <div class="w3-bar-item w3-right w3-border-left">
+                            <a href="https://www.istat.it/it/contatti" class="linkhead">Contatti</a>
+                        </div>
+                    </nav>
+                    <div class="w3-bar w3-border-bottom" id="titoloSito">
+                        <h1 class="w3-bar-item" id="headertext"><a id="linkdemo" href="../?l=it">demo</a></h1>
+                        <a href="https://www.istat.it/" class="linkapp w3-right">
+                            <img alt="Vai al sito Istat" id="logoistat" src="../images/logoIstat.png" class="w3-hide-small w3-bar-item no-pad" aria-label="Vai al sito Istat">
+                            <img alt="Vai al sito Istat" id="logoistatsmall" src="../images/logoIstat-sm.png" class="w3-hide-medium w3-hide-large w3-bar-item w3-right no-pad" aria-label="Vai al sito Istat">
+                        </a>
+                    </div>
+                    <div id="sublogo">
+                        demografia in cifre
+                    </div>
+                </header>
+                <!-- Fine intestazione -->
+                <!-- Corpo applicazione -->
+                <div class="w3-container"><!-- Container corpo applicazione -->
+                    <header role="banner" id="bannerapp">
+                        <div class="w3-panel w3-istat-titolo"><!-- Titolo applicazione -->
+                            <div class="w3-cell w3-hide-small">
+                                <img src="../images/HomeIconaRossa.png" height="80" id="logoapp" alt="">
+                            </div>
+                            <div class="w3-cell" id="cellatitolo">
+                                <h2 class="h2app">
+                                    <span class="h2titolo">Ricerca</span><br><span class="h2stitolo">Ricerca di una variabile all'interno delle indagini</span>
+                                </h2>
+                            </div>
+                        </div><!-- Fine titolo applicazione -->
+                    </header>
+                    <nav aria-label="Menu principale">
+                    <div class="w3-row"><!-- Riga 1 (navigazione) -->
+                        <div class="w3-bar w3-light-grey"><!-- Wrapper barra di navigazione -->
+<!-- Navigazione -->
+                                <!-- Tab 0: Prima sezione-->
+                                <button id="tab-0" class="w3-bar-item w3-button btnsx w3-istat-default w3-istat-selected" title="">Ricerca per variabile, luogo e periodo</button>
+                                <!-- Tab 1: Sezione note-->
+                                <button id="tab-1" class="w3-bar-item w3-button btnsx w3-istat-default" title="">Istruzioni per la ricerca</button>
+<!-- Fine: Navigazione -->
+                        </div><!-- Fine wrapper barra di navigazione -->
+                    </div><!-- Fine riga 1 (navigazione) -->
+                    </nav>
+                    <main role="main" id="main">
+                        <!-- Sezione 0: Prima sezione -->
+                        <section id="sezione-0">
+                            <div id="div-sezione-0">
+                                <div class="w3-row sezioni" id="s-0_r-1"><!-- Sezione 0 riga 1 -->
+                                    <form id="form-0" action="cdq.php" method="POST"><!-- Form ricerca 0 -->
+                                        <!-- Area inclusa -->
+                    <!-- Riga 1: Ricerca (3 colonne combo/text, 1 colonna pulsanti, 1 colonna visualizzazione parametri) -->
+                    <div class="w3-row w3-margin-bottom">
+                        <div class="w3-third w3-padding">
+                            <label for="cosa">Cosa:</label><br>
+                            <select class="w3-select" name="cosa" id="cosa" required>
+                                <option disabled selected>Seleziona una variabile</option><option value="P03031">Acquisizioni della cittadinanza italiana, femmine (stranieri residenti)</option>
+<option value="P03011">Acquisizioni della cittadinanza italiana, maschi (stranieri residenti)</option>
+<option value="P03051">Acquisizioni della cittadinanza italiana, totale (stranieri residenti)</option>
+<option value="D7B015">Aggiustamento statistico (bilancio mensile)</option>
+<option value="P02044">Aggiustamento statistico, femmine (residenti)</option>
+<option value="P03033">Aggiustamento statistico, femmine (stranieri residenti)</option>
+<option value="P02043">Aggiustamento statistico, maschi (residenti)</option>
+<option value="P03013">Aggiustamento statistico, maschi (stranieri residenti)</option>
+<option value="P02045">Aggiustamento statistico, totale (residenti)</option>
+<option value="P03053">Aggiustamento statistico, totale (stranieri residenti)</option>
+<option value="P02041">Cancellati dall'anagrafe per altri motivi, femmine (residenti)</option>
+<option value="P03037">Cancellati dall'anagrafe per altri motivi, femmine (stranieri residenti)</option>
+<option value="P02040">Cancellati dall'anagrafe per altri motivi, maschi (residenti)</option>
+<option value="P03017">Cancellati dall'anagrafe per altri motivi, maschi (stranieri residenti)</option>
+<option value="P02042">Cancellati dall'anagrafe per altri motivi, totale (residenti)</option>
+<option value="P03057">Cancellati dall'anagrafe per altri motivi, totale (stranieri residenti)</option>
+<option value="D7B014">Cancellati per altri motivi nel mese (bilancio mensile)</option>
+<option value="P02017">Emigrati per altro comune, femmine (residenti)</option>
+<option value="P03026">Emigrati per altro comune, femmine (stranieri residenti)</option>
+<option value="P02016">Emigrati per altro comune, maschi (residenti)</option>
+<option value="P03006">Emigrati per altro comune, maschi (stranieri residenti)</option>
+<option value="D7B006">Emigrati per altro comune mensile (bilancio mensile)</option>
+<option value="P02018">Emigrati per altro comune, totale (residenti)</option>
+<option value="P03046">Emigrati per altro comune, totale (stranieri residenti)</option>
+<option value="P02026">Emigrati per l'estero, femmine (residenti)</option>
+<option value="P03029">Emigrati per l'estero, femmine (stranieri residenti)</option>
+<option value="P02025">Emigrati per l'estero, maschi (residenti)</option>
+<option value="P03009">Emigrati per l'estero, maschi (stranieri residenti)</option>
+<option value="D7B009">Emigrati per l'estero mensile (bilancio mensile)</option>
+<option value="P02027">Emigrati per l'estero, totale (residenti)</option>
+<option value="P03049">Emigrati per l'estero, totale (stranieri residenti)</option>
+<option value="POS024">Femmine coniugate per età (residenti)</option>
+<option value="POS009">Femmine coniugate (residenti)</option>
+<option value="POS025">Femmine divorziate per età (residenti)</option>
+<option value="POS010">Femmine divorziate (residenti)</option>
+<option value="POS029">Femmine già in unione civile (per decesso del partner) per età (residenti)</option>
+<option value="POS014">Femmine già in unione civile (per decesso del partner) (residenti)</option>
+<option value="POS028">Femmine già in unione civile (per scioglimento unione) per età (residenti)</option>
+<option value="POS013">Femmine già in unione civile (per scioglimento unione) (residenti)</option>
+<option value="POS023">Femmine nubili per età (residenti)</option>
+<option value="POS008">Femmine nubili (residenti)</option>
+<option value="POS030">Femmine, totale per età (residenti)</option>
+<option value="POS027">Femmine unite civilmente per età (residenti)</option>
+<option value="POS012">Femmine unite civilmente (residenti)</option>
+<option value="POS026">Femmine vedove per età (residenti)</option>
+<option value="POS011">Femmine vedove (residenti)</option>
+<option value="P02014">Immigrati da altro comune, femmine (residenti)</option>
+<option value="P03025">Immigrati da altro comune, femmine (stranieri residenti)</option>
+<option value="P02013">Immigrati da altro comune, maschi (residenti)</option>
+<option value="P03005">Immigrati da altro comune, maschi (stranieri residenti)</option>
+<option value="D7B005">Immigrati da altro comune mensile (bilancio mensile)</option>
+<option value="P02015">Immigrati da altro comune, totale (residenti)</option>
+<option value="P03045">Immigrati da altro comune, totale (stranieri residenti)</option>
+<option value="P02023">Immigrati dall'estero, femmine (residenti)</option>
+<option value="P03028">Immigrati dall'estero, femmine (stranieri residenti)</option>
+<option value="P02022">Immigrati dall'estero, maschi (residenti)</option>
+<option value="P03008">Immigrati dall'estero, maschi (stranieri residenti)</option>
+<option value="D7B008">Immigrati dall'estero mensile (bilancio mensile)</option>
+<option value="P02024">Immigrati dall'estero, totale (residenti)</option>
+<option value="P03048">Immigrati dall'estero, totale (stranieri residenti)</option>
+<option value="P02038">Iscritti in anagrafe per altri motivi, femmine (residenti)</option>
+<option value="P03036">Iscritti in anagrafe per altri motivi, femmine (stranieri residenti)</option>
+<option value="P02037">Iscritti in anagrafe per altri motivi, maschi (residenti)</option>
+<option value="P03016">Iscritti in anagrafe per altri motivi, maschi (stranieri residenti)</option>
+<option value="P02039">Iscritti in anagrafe per altri motivi, totale (residenti)</option>
+<option value="P03056">Iscritti in anagrafe per altri motivi, totale (stranieri residenti)</option>
+<option value="D7B013">Iscritti per altri motivi nel mese (bilancio mensile)</option>
+<option value="POS015">Maschi celibi per età (residenti)</option>
+<option value="POS001">Maschi celibi (residenti)</option>
+<option value="POS016">Maschi coniugati per età (residenti)</option>
+<option value="POS002">Maschi coniugati (residenti)</option>
+<option value="POS017">Maschi divorziati per età (residenti)</option>
+<option value="POS003">Maschi divorziati (residenti)</option>
+<option value="POS039">Maschi e femmine coniugati per età (residenti)</option>
+<option value="POS032">Maschi e femmine coniugati (residenti)</option>
+<option value="POS040">Maschi e femmine divorziati per età (residenti)</option>
+<option value="POS033">Maschi e femmine divorziati (residenti)</option>
+<option value="POS044">Maschi e femmine già in unione civile (per decesso del partner) per età (residenti)</option>
+<option value="POS037">Maschi e femmine già in unione civile (per decesso del partner) (residenti)</option>
+<option value="POS043">Maschi e femmine già in unione civile (per scioglimento unione) per età (residenti)</option>
+<option value="POS036">Maschi e femmine già in unione civile (per scioglimento unione) (residenti)</option>
+<option value="POS038">Maschi e femmine non coniugati per età (residenti)</option>
+<option value="POS031">Maschi e femmine non coniugati (residenti)</option>
+<option value="POS042">Maschi e femmine uniti civilmente per età (residenti)</option>
+<option value="POS035">Maschi e femmine uniti civilmente (residenti)</option>
+<option value="POS041">Maschi e femmine vedovi per età (residenti)</option>
+<option value="POS034">Maschi e femmine vedovi (residenti)</option>
+<option value="POS021">Maschi già in unione civile (per decesso del partner) per età (residenti)</option>
+<option value="POS007">Maschi già in unione civile (per decesso del partner) (residenti)</option>
+<option value="POS020">Maschi già in unione civile (per scioglimento unione) per età (residenti)</option>
+<option value="POS006">Maschi già in unione civile (per scioglimento unione) (residenti)</option>
+<option value="POS022">Maschi, totale per età (residenti)</option>
+<option value="POS019">Maschi uniti civilmente per età (residenti)</option>
+<option value="POS005">Maschi uniti civilmente (residenti)</option>
+<option value="POS018">Maschi vedovi per età (residenti)</option>
+<option value="POS004">Maschi vedovi (residenti)</option>
+<option value="P02008">Morti, femmine (residenti)</option>
+<option value="P03023">Morti, femmine (stranieri residenti)</option>
+<option value="P02007">Morti, maschi (residenti)</option>
+<option value="P03003">Morti, maschi (stranieri residenti)</option>
+<option value="D7B003">Morti nel mese (bilancio mensile)</option>
+<option value="P02009">Morti, totale (residenti)</option>
+<option value="P03043">Morti, totale (stranieri residenti)</option>
+<option value="P02005">Nati vivi, femmine (residenti)</option>
+<option value="P03022">Nati vivi, femmine (stranieri residenti)</option>
+<option value="P02004">Nati vivi, maschi (residenti)</option>
+<option value="P03002">Nati vivi, maschi (stranieri residenti)</option>
+<option value="D7B002">Nati vivi nel mese (bilancio mensile)</option>
+<option value="P02006">Nati vivi, totale (residenti)</option>
+<option value="P03042">Nati vivi, totale (stranieri residenti)</option>
+<option value="P02060">Numero di convivenze al 31 dicembre (residenti)</option>
+<option value="P02058">Numero di famiglie al 31 dicembre (residenti)</option>
+<option value="P02059">Numero medio di componenti per famiglia al 31 dicembre (residenti)</option>
+<option value="P02035">Popolazione al 31 dicembre, femmine (residenti)</option>
+<option value="P03035">Popolazione al 31 dicembre, femmine (stranieri residenti)</option>
+<option value="P02034">Popolazione al 31 dicembre, maschi (residenti)</option>
+<option value="P03015">Popolazione al 31 dicembre, maschi (stranieri residenti)</option>
+<option value="P02036">Popolazione al 31 dicembre, totale (residenti)</option>
+<option value="P03055">Popolazione al 31 dicembre, totale (stranieri residenti)</option>
+<option value="P02002">Popolazione censita al 1° gennaio, femmine (residenti)</option>
+<option value="P03021">Popolazione censita al 1° gennaio, femmine (stranieri residenti)</option>
+<option value="P02001">Popolazione censita al 1° gennaio, maschi (residenti)</option>
+<option value="P03001">Popolazione censita al 1° gennaio, maschi (stranieri residenti)</option>
+<option value="P02003">Popolazione censita al 1° gennaio, totale (residenti)</option>
+<option value="P03041">Popolazione censita al 1° gennaio, totale (stranieri residenti)</option>
+<option value="D7B016">Popolazione censita al 31 dicembre (bilancio mensile)</option>
+<option value="P02050">Popolazione censita al 31 dicembre, femmine (residenti)</option>
+<option value="P03038">Popolazione censita al 31 dicembre, femmine (stranieri residenti)</option>
+<option value="P02049">Popolazione censita al 31 dicembre, maschi (residenti)</option>
+<option value="P03018">Popolazione censita al 31 dicembre, maschi (stranieri residenti)</option>
+<option value="P02056">Popolazione censita al 31 dicembre residente in convivenza, femmine (residenti)</option>
+<option value="P03040">Popolazione censita al 31 dicembre residente in convivenza, femmine (stranieri residenti)</option>
+<option value="P02055">Popolazione censita al 31 dicembre residente in convivenza, maschi (residenti)</option>
+<option value="P03020">Popolazione censita al 31 dicembre residente in convivenza, maschi (stranieri residenti)</option>
+<option value="P02057">Popolazione censita al 31 dicembre residente in convivenza, totale (residenti)</option>
+<option value="P03060">Popolazione censita al 31 dicembre residente in convivenza, totale (stranieri residenti)</option>
+<option value="P02053">Popolazione censita al 31 dicembre residente in famiglia, femmine (residenti)</option>
+<option value="P03039">Popolazione censita al 31 dicembre residente in famiglia, femmine (stranieri residenti)</option>
+<option value="P02052">Popolazione censita al 31 dicembre residente in famiglia, maschi (residenti)</option>
+<option value="P03019">Popolazione censita al 31 dicembre residente in famiglia, maschi (stranieri residenti)</option>
+<option value="P02054">Popolazione censita al 31 dicembre residente in famiglia, totale (residenti)</option>
+<option value="P03059">Popolazione censita al 31 dicembre residente in famiglia, totale (stranieri residenti)</option>
+<option value="P02051">Popolazione censita al 31 dicembre, totale (residenti)</option>
+<option value="P03058">Popolazione censita al 31 dicembre, totale (stranieri residenti)</option>
+<option value="D7B012">Popolazione fine periodo mensile (bilancio mensile)</option>
+<option value="D7B001">Popolazione inizio periodo mensile (bilancio mensile)</option>
+<option value="P02029">Saldo migratorio con l'estero, femmine (residenti)</option>
+<option value="P03030">Saldo migratorio con l'estero, femmine (stranieri residenti)</option>
+<option value="P02028">Saldo migratorio con l'estero, maschi (residenti)</option>
+<option value="P03010">Saldo migratorio con l'estero, maschi (stranieri residenti)</option>
+<option value="D7B010">Saldo migratorio con l'estero mensile (bilancio mensile)</option>
+<option value="P02030">Saldo migratorio con l'estero, totale (residenti)</option>
+<option value="P03050">Saldo migratorio con l'estero, totale (stranieri residenti)</option>
+<option value="P02020">Saldo migratorio interno, femmine (residenti)</option>
+<option value="P03027">Saldo migratorio interno, femmine (stranieri residenti)</option>
+<option value="P02019">Saldo migratorio interno, maschi (residenti)</option>
+<option value="P03007">Saldo migratorio interno, maschi (stranieri residenti)</option>
+<option value="D7B007">Saldo migratorio interno mensile (bilancio mensile)</option>
+<option value="P02021">Saldo migratorio interno, totale (residenti)</option>
+<option value="P03047">Saldo migratorio interno, totale (stranieri residenti)</option>
+<option value="P02011">Saldo naturale, femmine (residenti)</option>
+<option value="P03024">Saldo naturale, femmine (stranieri residenti)</option>
+<option value="P02010">Saldo naturale, maschi (residenti)</option>
+<option value="P03004">Saldo naturale, maschi (stranieri residenti)</option>
+<option value="D7B004">Saldo naturale mensile (bilancio mensile)</option>
+<option value="P02012">Saldo naturale, totale (residenti)</option>
+<option value="P03044">Saldo naturale, totale (stranieri residenti)</option>
+<option value="P02047">Saldo totale, femmine (residenti)</option>
+<option value="P03034">Saldo totale, femmine (stranieri residenti)</option>
+<option value="P02046">Saldo totale, maschi (residenti)</option>
+<option value="P03014">Saldo totale, maschi (stranieri residenti)</option>
+<option value="P02048">Saldo totale, totale (residenti)</option>
+<option value="P03054">Saldo totale, totale (stranieri residenti)</option>
+<option value="STR002">Stranieri residenti al 1° gennaio, femmine</option>
+<option value="STR001">Stranieri residenti al 1° gennaio, maschi</option>
+<option value="STR003">Stranieri residenti al 1° gennaio, maschi e femmine</option>
+<option value="STR005">Stranieri residenti al 1° gennaio per età, femmine</option>
+<option value="STR004">Stranieri residenti al 1° gennaio per età, maschi</option>
+<option value="STR006">Stranieri residenti al 1° gennaio per età, maschi e femmine</option>
+<option value="POS045">Totale maschi e femmine per età (residenti)</option>
+<option value="P02032">Unità in più/meno dovute a variazioni territoriali, femmine (residenti)</option>
+<option value="P03032">Unità in più/meno dovute a variazioni territoriali, femmine (stranieri residenti)</option>
+<option value="P02031">Unità in più/meno dovute a variazioni territoriali, maschi (residenti)</option>
+<option value="P03012">Unità in più/meno dovute a variazioni territoriali, maschi (stranieri residenti)</option>
+<option value="D7B011">Unità in più/meno dovute a variazioni territoriali nel mese (bilancio mensile)</option>
+<option value="P02033">Unità in più/meno dovute a variazioni territoriali, totale (residenti)</option>
+<option value="P03052">Unità in più/meno dovute a variazioni territoriali, totale (stranieri residenti)</option>
+                            </select>
+                        </div>
+                        <div class="w3-third w3-padding">
+                            <label for="dove">Dove:</label><br>
+                            <input id="dove" required>
+                        </div>
+                        <div class="w3-third w3-padding">
+                            <label for="quando">Quando:</label><br>
+                            <input id="quando" required>
+                        </div>
+                        <div class="w3-col w3-padding">
+                        <input type="hidden" id="val-cosa" name="val-cosa" value="">
+                        <input type="hidden" id="val-dove" name="val-dove" value="">
+                        <input type="hidden" id="val-quando" name="val-quando" value="">
+                        <input type="hidden" id="val-lingua" name="l" value="it">
+                        </div>
+                    </div><!-- Fine riga 1 -->
+                                        <!-- Include bottoni -->
+                                        <div class="w3-col w3-padding"><!-- Pulsanti -->
+                                            <input type="submit" id="btnricerca-0" class="w3-btn w3-istat-buttonsearch" name="btnricerca-0" value="Cerca">
+                                            <input type="reset" id="reset-0" class="w3-btn w3-light-gray" name="reset-0" value="Pulisci dati di ricerca">
+                                        </div>
+                                        <!-- Campi nascosti -->
+                                        <input type="hidden" name="hid-i" id="hid-i-0" value="CDQ">
+                                        <input type="hidden" name="hid-a" id="hid-a-0" value="2002">
+                                        <input type="hidden" name="hid-l" id="hid-l-0" value="it">
+                                        <input type="hidden" name="hid-cat" id="hid-cat-0" value="CDQ">
+                                        <input type="hidden" name="hid-dati" id="hid-dati-0" value="dati-form-0">
+                                        <input type="hidden" name="hid-tavola" id="hid-tavola-0" value="tavola-form-0">
+                                        <!-- Fine: Campi nascosti -->
+                                    </form>
+                                </div><!-- Fine Sezione 0 riga 1 (form ricerca 0) -->
+                                <div class="w3-row"  id="s-0_r-2"><!-- Sezione 0 riga 2 (risultati) -->
+                                    <div id="dati-form-0" class="w3-responsive w3-small w3-margin-top w3-margin-bottom"><!-- Tavola 0 -->
+
+                                        <table id="tavola-form-0" style="width: auto; float: left;">
+
+                                        </table>                                        <div class="notatavola" id="dati-form-0-nota">
+                                        </div>
+                                    </div><!-- Fine tavola 0 -->
+                                </div><!-- Fine Sezione 0 riga 2 (risultati) -->
+                                
+                            </div>
+                        </section><!-- Fine sezione -->
+                        <!-- Sezione 1: Sezione note -->
+                        <section id="sezione-1">
+                            <div id="div-sezione-1">
+                                <div class="w3-row sezioni" id="s-1_r-1"><!-- Sezione 1 riga 1 -->
+                                        <!-- Area inclusa -->
+<div id="ad_area-1" class="w3-container"><!-- Inizio area note -->
+    <div class="l12 m12 s12 testonote">
+    <h3>Ricerca &quot;Cosa, Dove, Quando&quot;</h3>
+    <p>La ricerca &quot;Cosa, Dove, Quando&quot; permette di ottenere i valori di una singola variabile per il territorio ed i periodi selezionati.</p>
+<p>Le variabili selezionabili sono attualmente quelle presenti nelle seguenti indagini:</p>
+<ul>
+	<li>Popolazione residente per et&agrave;, sesso e stato civile al 1&deg; gennaio (Posas)</li>
+	<li>Popolazione straniera residente per et&agrave; e sesso al 1&deg; gennaio (Strasa)</li>
+	<li>Bilancio demografico e popolazione residente per sesso al 31 dicembre (P2)</li>
+	<li>Bilancio demografico e popolazione residente straniera per sesso e cittadinanza al 31 dicembre (P3)</li>
+	<li>Bilancio demografico mensile e popolazione residente per sesso (D7B)</li>
+</ul>
+<p>La ricerca avviene selezionando prima di tutto la variabile richiesta, scegliendola dall&#39;elenco &quot;Cosa&quot;;<br />
+una volta selezionata la variabile, sar&agrave; possibile selezionare un territorio nella casella &quot;Dove&quot;, digitando almeno i primi tre caratteri del nome del territorio richiesto; digitati i primi tre caratteri apparir&agrave; automaticamente una lista di territori disponibili per quella variabile;<br />
+selezionato il territorio, nel riquardo &quot;Quando&quot; si potr&agrave; cercare un periodo per il quale sono disponibili risultati per la coppia variabile/territorio, si pu&ograve; digitare <strong>*</strong> (asterisco) o <strong>?</strong> (punto interrogativo) per ottenere la lista completa dei periodi disponibili.</p>
+    </div>
+</div><!-- Fine area note -->
+                                </div><!-- Fine Sezione 1 riga 1 (form ricerca 1) -->
+                                
+                            </div>
+                        </section><!-- Fine sezione -->
+                    </main>
+                </div><!-- Container corpo applicazione -->
+        </div><!-- Fine container e card esterna -->
+        <!-- Finestra ERRORE -->
+        <div id="errore" class="w3-modal">
+          <div class="w3-modal-content">
+            <header class="w3-container w3-border-bottom w3-red">
+                <p>Errore<span onclick="document.getElementById('errore').style.display='none'" class="w3-button w3-display-topright">&times;</span></p>
+            </header>
+            <div id="erroretesto" class="w3-container w3-responsive w3-margin-right w3-padding-16">
+            </div>
+            <footer class="w3-padding"><div onclick="document.getElementById('errore').style.display='none'" class="w3-button w3-border">Chiudi</div></footer>
+          </div>
+        </div>
+        <!-- Fine ERRORE -->
+        <div class="overlay"></div>
+    </body>
+</html>

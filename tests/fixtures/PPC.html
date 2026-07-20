@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="it">
+    <head>
+        <!-- Include 1: font/CSS/Javascript comuni -->
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"> 
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css">
+        <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.1/themes/base/jquery-ui.css">
+        <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script type="text/javascript" src="https://code.jquery.com/ui/1.13.1/jquery-ui.min.js"></script>
+        <link rel="stylesheet" href="../css/demo-def01.css">
+        <!-- Include 1: FINE -->
+        <!-- CSS e script per l'applicazione -->
+        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.25/css/jquery.dataTables.min.css"/>
+        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/1.7.1/css/buttons.dataTables.min.css"/>
+        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/responsive/2.2.8/css/responsive.dataTables.min.css"/>
+        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/keytable/2.6.2/css/keyTable.dataTables.min.css"/>
+        <script type="text/javascript" src="https://cdn.datatables.net/1.10.25/js/jquery.dataTables.min.js"></script>
+        <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.7.1/js/dataTables.buttons.min.js"></script>
+        <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.colVis.min.js"></script>
+        <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.html5.min.js"></script>
+        <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.print.min.js"></script>
+        <script type="text/javascript" src="https://cdn.datatables.net/responsive/2.2.8/js/dataTables.responsive.min.js"></script>
+        <script type="text/javascript" src="https://cdn.datatables.net/keytable/2.6.2/js/dataTables.keyTable.min.js"></script>
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.6.0/jszip.min.js"></script>
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.66/pdfmake.min.js"></script>
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.66/vfs_fonts.js"></script>
+        <script src="./navigazione.js"></script>
+        <!-- Include 2: font/CSS/Javascript personalizzati -->
+        <link rel="stylesheet" href="../css/modulare.css"/>
+        <script src="./gest_territorio.js"></script>
+        <script src="./cerca.js"></script>
+        <!-- Include 2: FINE -->
+        <title>Previsioni comunali della popolazione</title>
+    </head>
+    <body class="app">
+        <div class="w3-container w3-card-4 full-height"><!-- Container e card esterna -->
+                <!-- Intestazione -->
+                <header id="header" class="w3-row w3-padding">
+                    <a class="skip-link" href='#main'>Vai ai contenuti</a>
+                    <nav id="headernav" class="w3-bar">
+                        <div class="w3-bar-item w3-right w3-border-left">
+                            <a href="?i=PPC&a=2024&l=en" lang="en" title="English version" class="linkhead" aria-label="Go to the English version">EN</a>
+                        </div>
+                        <div class="w3-bar-item w3-right w3-border-left w3-istat-red linkhead" aria-hidden="true">
+                            IT
+                        </div>
+                        <div class="w3-bar-item w3-right w3-border-left">
+                            <a href="https://www.istat.it/it/note-legali" class="linkhead">Note legali</a>
+                        </div>
+                        <div class="w3-bar-item w3-right w3-border-left">
+                            <a href="https://www.istat.it/it/contatti" class="linkhead">Contatti</a>
+                        </div>
+                    </nav>
+                    <div class="w3-bar w3-border-bottom" id="titoloSito">
+                        <h1 class="w3-bar-item" id="headertext"><a id="linkdemo" href="../?l=it">demo</a></h1>
+                        <a href="https://www.istat.it/" class="linkapp w3-right">
+                            <img alt="Vai al sito Istat" id="logoistat" src="../images/logoIstat.png" class="w3-hide-small w3-bar-item no-pad" aria-label="Vai al sito Istat">
+                            <img alt="Vai al sito Istat" id="logoistatsmall" src="../images/logoIstat-sm.png" class="w3-hide-medium w3-hide-large w3-bar-item w3-right no-pad" aria-label="Vai al sito Istat">
+                        </a>
+                    </div>
+                    <div id="sublogo">
+                        demografia in cifre
+                    </div>
+                </header>
+                <!-- Fine intestazione -->
+                <!-- Corpo applicazione -->
+                <div class="w3-container"><!-- Container corpo applicazione -->
+                    <header role="banner" id="bannerapp">
+                        <div class="w3-panel w3-istat-titolo"><!-- Titolo applicazione -->
+                            <div class="w3-cell w3-hide-small">
+                                <img src="../images/HomeIconaRossa.png" height="80" id="logoapp" alt="">
+                            </div>
+                            <div class="w3-cell" id="cellatitolo">
+                                <h2 class="h2app">
+                                    <span class="h2titolo">Previsioni comunali della popolazione</span><br><span class="h2stitolo">Previsioni della popolazione residente per sesso, età e comune - Base 1/1/2024</span>
+                                </h2>
+                            </div>
+                        </div><!-- Fine titolo applicazione -->
+                    </header>
+                    <nav aria-label="Menu principale">
+                    <div class="w3-row"><!-- Riga 1 (navigazione) -->
+                        <div class="w3-bar w3-light-grey"><!-- Wrapper barra di navigazione -->
+<!-- Navigazione -->
+                                <!-- Tab 0: Prima sezione-->
+                                <button id="tab-0" class="w3-bar-item w3-button btnsx w3-istat-default w3-istat-selected" title="">Popolazione per età</button>
+                                <!-- Tab 1: Seconda sezione-->
+                                <button id="tab-1" class="w3-bar-item w3-button btnsx w3-istat-default" title="">Componenti del bilancio demografico</button>
+                                <!-- Tab 2: Terza sezione-->
+                                <button id="tab-2" class="w3-bar-item w3-button btnsx w3-istat-default" title="">Indicatori</button>
+                                <!-- Tab 3: Sezione download-->
+                                <button id="tab-3" class="w3-bar-item w3-button btnsx w3-istat-default" title="">Area download</button>
+                                <!-- Tab 4: Sezione descrizione-->
+                                <button id="tab-4" class="w3-bar-item w3-button btnsx w3-istat-default" title="">Descrizione</button>
+                                <!-- Tab 5: Sezione glossario-->
+                                <button id="tab-5" class="w3-bar-item w3-button btnsx w3-istat-default" title="">Glossario</button>
+                                <!-- Tab 6: Sezione note-->
+                                <button id="tab-6" class="w3-bar-item w3-button btnsx w3-istat-default" title="">Note</button>
+<!-- Fine: Navigazione -->
+                        </div><!-- Fine wrapper barra di navigazione -->
+                    </div><!-- Fine riga 1 (navigazione) -->
+                    </nav>
+                    <main role="main" id="main">
+                        <!-- Sezione 0: Prima sezione -->
+                        <section id="sezione-0">
+                            <div id="div-sezione-0">
+                                <div class="w3-row sezioni" id="s-0_r-1"><!-- Sezione 0 riga 1 -->
+                                    <form id="form-0" action="RPCCerca.php" method="POST"><!-- Form ricerca 0 -->
+                                        <!-- Area inclusa -->
+          <!-- Combo anno -->
+          <div class="w3-mobile w3-padding w3-third" title="Selezionare l'anno">
+            <label for="anno">Anno</label>
+            <select class="w3-select" name="anno" id="anno">
+
+<option value="2024">2024</option>
+<option value="2025">2025</option>
+<option value="2026">2026</option>
+<option value="2027">2027</option>
+<option value="2028">2028</option>
+<option value="2029">2029</option>
+<option value="2030">2030</option>
+<option value="2031">2031</option>
+<option value="2032">2032</option>
+<option value="2033">2033</option>
+<option value="2034">2034</option>
+<option value="2035">2035</option>
+<option value="2036">2036</option>
+<option value="2037">2037</option>
+<option value="2038">2038</option>
+<option value="2039">2039</option>
+<option value="2040">2040</option>
+<option value="2041">2041</option>
+<option value="2042">2042</option>
+<option value="2043">2043</option>
+<option value="2044">2044</option>
+<option value="2045">2045</option>
+<option value="2046">2046</option>
+<option value="2047">2047</option>
+<option value="2048">2048</option>
+<option value="2049">2049</option>
+<option value="2050">2050</option>
+            </select>
+          </div>
+          <!-- Fine Combo anno -->
+          <!-- Combo etada -->
+          <div class="w3-mobile w3-padding etada w3-third" title="Selezionare l'età iniziale">
+            <label for="etada">Età iniziale</label>
+            <select class="w3-select" name="etada" id="etada">
+<option value="0">00-04</option>
+<option value="5">05-09</option>
+<option value="10">10-14</option>
+<option value="15">15-19</option>
+<option value="20">20-24</option>
+<option value="25">25-29</option>
+<option value="30">30-34</option>
+<option value="35">35-39</option>
+<option value="40">40-44</option>
+<option value="45">45-49</option>
+<option value="50">50-54</option>
+<option value="55">55-59</option>
+<option value="60">60-64</option>
+<option value="65">65-69</option>
+<option value="70">70-74</option>
+<option value="75">75-79</option>
+<option value="80">80-84</option>
+<option value="85">85-89</option>
+<option value="90">90-94</option>
+<option value="95">95 ed oltre</option>
+            </select>
+          </div>
+          <!-- Fine Combo etada -->
+          <!-- Combo etaa -->
+          <div class="w3-mobile w3-padding etaa w3-third" title="Selezionare l'età finale">
+            <label for="etaa">Età finale</label>
+            <select class="w3-select" name="etaa" id="etaa">
+<option value="95">95 ed oltre</option>
+<option value="90">90-94</option>
+<option value="85">85-89</option>
+<option value="80">80-84</option>
+<option value="75">75-79</option>
+<option value="70">70-74</option>
+<option value="65">65-69</option>
+<option value="60">60-64</option>
+<option value="55">55-59</option>
+<option value="50">50-54</option>
+<option value="45">45-49</option>
+<option value="40">40-44</option>
+<option value="35">35-39</option>
+<option value="30">30-34</option>
+<option value="25">25-29</option>
+<option value="20">20-24</option>
+<option value="15">15-19</option>
+<option value="10">10-14</option>
+<option value="5">05-09</option>
+<option value="0">00-04</option>
+            </select>
+          </div>
+          <!-- Fine Combo etaa -->
+<!-- Rip/Reg -->
+                                <div class="w3-half w3-mobile w3-padding"><!-- Ripartizione -->
+                                    <label for="ripartizione-0">Provincia</label>
+                                    <select class="w3-select" name="ripartizione" id="ripartizione-0" required>
+
+<option value="084">Agrigento</option>
+<option value="006">Alessandria</option>
+<option value="042">Ancona</option>
+<option value="051">Arezzo</option>
+<option value="044">Ascoli Piceno</option>
+<option value="005">Asti</option>
+<option value="064">Avellino</option>
+<option value="072">Bari</option>
+<option value="110">Barletta-Andria-Trani</option>
+<option value="025">Belluno</option>
+<option value="062">Benevento</option>
+<option value="016">Bergamo</option>
+<option value="096">Biella</option>
+<option value="037">Bologna</option>
+<option value="021">Bolzano/Bozen</option>
+<option value="017">Brescia</option>
+<option value="074">Brindisi</option>
+<option value="092">Cagliari</option>
+<option value="085">Caltanissetta</option>
+<option value="070">Campobasso</option>
+<option value="061">Caserta</option>
+<option value="087">Catania</option>
+<option value="079">Catanzaro</option>
+<option value="069">Chieti</option>
+<option value="013">Como</option>
+<option value="078">Cosenza</option>
+<option value="019">Cremona</option>
+<option value="101">Crotone</option>
+<option value="004">Cuneo</option>
+<option value="086">Enna</option>
+<option value="109">Fermo</option>
+<option value="038">Ferrara</option>
+<option value="048">Firenze</option>
+<option value="071">Foggia</option>
+<option value="040">Forlì-Cesena</option>
+<option value="060">Frosinone</option>
+<option value="010">Genova</option>
+<option value="031">Gorizia</option>
+<option value="053">Grosseto</option>
+<option value="008">Imperia</option>
+<option value="094">Isernia</option>
+<option value="066">L'Aquila</option>
+<option value="011">La Spezia</option>
+<option value="059">Latina</option>
+<option value="075">Lecce</option>
+<option value="097">Lecco</option>
+<option value="049">Livorno</option>
+<option value="098">Lodi</option>
+<option value="046">Lucca</option>
+<option value="043">Macerata</option>
+<option value="020">Mantova</option>
+<option value="045">Massa-Carrara</option>
+<option value="077">Matera</option>
+<option value="083">Messina</option>
+<option value="015">Milano</option>
+<option value="036">Modena</option>
+<option value="108">Monza e della Brianza</option>
+<option value="063">Napoli</option>
+<option value="003">Novara</option>
+<option value="091">Nuoro</option>
+<option value="095">Oristano</option>
+<option value="028">Padova</option>
+<option value="082">Palermo</option>
+<option value="034">Parma</option>
+<option value="018">Pavia</option>
+<option value="054">Perugia</option>
+<option value="041">Pesaro e Urbino</option>
+<option value="068">Pescara</option>
+<option value="033">Piacenza</option>
+<option value="050">Pisa</option>
+<option value="047">Pistoia</option>
+<option value="093">Pordenone</option>
+<option value="076">Potenza</option>
+<option value="100">Prato</option>
+<option value="088">Ragusa</option>
+<option value="039">Ravenna</option>
+<option value="080">Reggio di Calabria</option>
+<option value="035">Reggio nell'Emilia</option>
+<option value="057">Rieti</option>
+<option value="099">Rimini</option>
+<option value="058">Roma</option>
+<option value="029">Rovigo</option>
+<option value="065">Salerno</option>
+<option value="090">Sassari</option>
+<option value="009">Savona</option>
+<option value="052">Siena</option>
+<option value="089">Siracusa</option>
+<option value="014">Sondrio</option>
+<option value="111">Sud Sardegna</option>
+<option value="073">Taranto</option>
+<option value="067">Teramo</option>
+<option value="055">Terni</option>
+<option value="001">Torino</option>
+<option value="081">Trapani</option>
+<option value="022">Trento</option>
+<option value="026">Treviso</option>
+<option value="032">Trieste</option>
+<option value="030">Udine</option>
+<option value="007">Valle d'Aosta/Vallée d'Aoste</option>
+<option value="012">Varese</option>
+<option value="027">Venezia</option>
+<option value="103">Verbano-Cusio-Ossola</option>
+<option value="002">Vercelli</option>
+<option value="023">Verona</option>
+<option value="102">Vibo Valentia</option>
+<option value="024">Vicenza</option>
+<option value="056">Viterbo</option>
+                                    </select>
+                                </div>
+                                <div class="w3-half w3-mobile w3-padding"><!-- Regione -->
+                                    <label for="regione-0">Comune</label>
+                                    <select class="w3-select" name="regione" id="regione-0">
+
+<option value="" selected="selected">-</option>
+<option value="084001">Agrigento</option>
+<option value="084003">Aragona</option>
+<option value="084009">Cammarata</option>
+<option value="084010">Campobello di Licata</option>
+<option value="084011">Canicattì</option>
+<option value="084012">Casteltermini</option>
+<option value="084017">Favara</option>
+<option value="084018">Grotte</option>
+<option value="084020">Lampedusa e Linosa</option>
+<option value="084021">Licata</option>
+<option value="084023">Menfi</option>
+<option value="084026">Naro</option>
+<option value="084027">Palma di Montechiaro</option>
+<option value="084028">Porto Empedocle</option>
+<option value="084029">Racalmuto</option>
+<option value="084030">Raffadali</option>
+<option value="084031">Ravanusa</option>
+<option value="084033">Ribera</option>
+<option value="084034">Sambuca di Sicilia</option>
+<option value="084036">San Giovanni Gemini</option>
+<option value="084038">Santa Margherita di Belice</option>
+<option value="084041">Sciacca</option>
+                                    </select>
+                                </div>
+<!-- Fine: Rip/Reg -->
+                                        <!-- Include bottoni -->
+                                        <div class="w3-col w3-padding"><!-- Pulsanti -->
+                                            <input type="submit" id="btnricerca-0" class="w3-btn w3-istat-buttonsearch" name="btnricerca-0" value="Cerca">
+                                            <input type="reset" id="reset-0" class="w3-btn w3-light-gray" name="reset-0" value="Pulisci dati di ricerca">
+                                        </div>
+                                        <!-- Campi nascosti -->
+                                        <input type="hidden" name="hid-i" id="hid-i-0" value="PPC">
+                                        <input type="hidden" name="hid-a" id="hid-a-0" value="2024">
+                                        <input type="hidden" name="hid-l" id="hid-l-0" value="it">
+                                        <input type="hidden" name="hid-cat" id="hid-cat-0" value="PPC">
+                                        <input type="hidden" name="hid-dati" id="hid-dati-0" value="dati-form-0">
+                                        <input type="hidden" name="hid-tavola" id="hid-tavola-0" value="tavola-form-0">
+                                        <!-- Fine: Campi nascosti -->
+                                    </form>
+                                </div><!-- Fine Sezione 0 riga 1 (form ricerca 0) -->
+                                <div class="w3-row"  id="s-0_r-2"><!-- Sezione 0 riga 2 (risultati) -->
+                                    <div id="dati-form-0" class="w3-responsive w3-small w3-margin-top w3-margin-bottom"><!-- Tavola 0 -->
+
+                                        <table id="tavola-form-0" style="width: auto; float: left;">
+
+                                        </table>                                        <div class="notatavola" id="dati-form-0-nota">
+                                        </div>
+                                    </div><!-- Fine tavola 0 -->
+                                </div><!-- Fine Sezione 0 riga 2 (risultati) -->
+                                
+                            </div>
+                        </section><!-- Fine sezione -->
+                        <!-- Sezione 1: Seconda sezione -->
+                        <section id="sezione-1">
+                            <div id="div-sezione-1">
+                                <div class="w3-row sezioni" id="s-1_r-1"><!-- Sezione 1 riga 1 -->
+                                    <form id="form-1" action="RPCCerca.php" method="POST"><!-- Form ricerca 1 -->
+                                        <!-- Area inclusa -->
+          <!-- Combo annoda -->
+          <div class="w3-mobile w3-padding w3-third" title="Selezionare l'anno iniziale">
+            <label for="annoda1">Anno iniziale</label>
+            <select class="w3-select" name="annoda" id="annoda1">
+
+<option value="2024">2024</option>
+<option value="2025">2025</option>
+<option value="2026">2026</option>
+<option value="2027">2027</option>
+<option value="2028">2028</option>
+<option value="2029">2029</option>
+<option value="2030">2030</option>
+<option value="2031">2031</option>
+<option value="2032">2032</option>
+<option value="2033">2033</option>
+<option value="2034">2034</option>
+<option value="2035">2035</option>
+<option value="2036">2036</option>
+<option value="2037">2037</option>
+<option value="2038">2038</option>
+<option value="2039">2039</option>
+<option value="2040">2040</option>
+<option value="2041">2041</option>
+<option value="2042">2042</option>
+<option value="2043">2043</option>
+<option value="2044">2044</option>
+<option value="2045">2045</option>
+<option value="2046">2046</option>
+<option value="2047">2047</option>
+<option value="2048">2048</option>
+<option value="2049">2049</option>
+<option value="2050">2050</option>
+            </select>
+          </div>
+          <!-- Fine Combo annoda -->
+          <!-- Combo annoa -->
+          <div class="w3-mobile w3-padding w3-third" title="Selezionare l'anno finale">
+            <label for="annoa1">Anno finale</label>
+            <select class="w3-select" name="annoa" id="annoa1">
+
+<option value="2050">2050</option>
+<option value="2049">2049</option>
+<option value="2048">2048</option>
+<option value="2047">2047</option>
+<option value="2046">2046</option>
+<option value="2045">2045</option>
+<option value="2044">2044</option>
+<option value="2043">2043</option>
+<option value="2042">2042</option>
+<option value="2041">2041</option>
+<option value="2040">2040</option>
+<option value="2039">2039</option>
+<option value="2038">2038</option>
+<option value="2037">2037</option>
+<option value="2036">2036</option>
+<option value="2035">2035</option>
+<option value="2034">2034</option>
+<option value="2033">2033</option>
+<option value="2032">2032</option>
+<option value="2031">2031</option>
+<option value="2030">2030</option>
+<option value="2029">2029</option>
+<option value="2028">2028</option>
+<option value="2027">2027</option>
+<option value="2026">2026</option>
+<option value="2025">2025</option>
+<option value="2024">2024</option>
+            </select>
+          </div>
+          <!-- Fine Combo annoa -->
+<!-- Rip/Reg -->
+                                <div class="w3-half w3-mobile w3-padding"><!-- Ripartizione -->
+                                    <label for="ripartizione-1">Provincia</label>
+                                    <select class="w3-select" name="ripartizione" id="ripartizione-1" required>
+
+<option value="084">Agrigento</option>
+<option value="006">Alessandria</option>
+<option value="042">Ancona</option>
+<option value="051">Arezzo</option>
+<option value="044">Ascoli Piceno</option>
+<option value="005">Asti</option>
+<option value="064">Avellino</option>
+<option value="072">Bari</option>
+<option value="110">Barletta-Andria-Trani</option>
+<option value="025">Belluno</option>
+<option value="062">Benevento</option>
+<option value="016">Bergamo</option>
+<option value="096">Biella</option>
+<option value="037">Bologna</option>
+<option value="021">Bolzano/Bozen</option>
+<option value="017">Brescia</option>
+<option value="074">Brindisi</option>
+<option value="092">Cagliari</option>
+<option value="085">Caltanissetta</option>
+<option value="070">Campobasso</option>
+<option value="061">Caserta</option>
+<option value="087">Catania</option>
+<option value="079">Catanzaro</option>
+<option value="069">Chieti</option>
+<option value="013">Como</option>
+<option value="078">Cosenza</option>
+<option value="019">Cremona</option>
+<option value="101">Crotone</option>
+<option value="004">Cuneo</option>
+<option value="086">Enna</option>
+<option value="109">Fermo</option>
+<option value="038">Ferrara</option>
+<option value="048">Firenze</option>
+<option value="071">Foggia</option>
+<option value="040">Forlì-Cesena</option>
+<option value="060">Frosinone</option>
+<option value="010">Genova</option>
+<option value="031">Gorizia</option>
+<option value="053">Grosseto</option>
+<option value="008">Imperia</option>
+<option value="094">Isernia</option>
+<option value="066">L'Aquila</option>
+<option value="011">La Spezia</option>
+<option value="059">Latina</option>
+<option value="075">Lecce</option>
+<option value="097">Lecco</option>
+<option value="049">Livorno</option>
+<option value="098">Lodi</option>
+<option value="046">Lucca</option>
+<option value="043">Macerata</option>
+<option value="020">Mantova</option>
+<option value="045">Massa-Carrara</option>
+<option value="077">Matera</option>
+<option value="083">Messina</option>
+<option value="015">Milano</option>
+<option value="036">Modena</option>
+<option value="108">Monza e della Brianza</option>
+<option value="063">Napoli</option>
+<option value="003">Novara</option>
+<option value="091">Nuoro</option>
+<option value="095">Oristano</option>
+<option value="028">Padova</option>
+<option value="082">Palermo</option>
+<option value="034">Parma</option>
+<option value="018">Pavia</option>
+<option value="054">Perugia</option>
+<option value="041">Pesaro e Urbino</option>
+<option value="068">Pescara</option>
+<option value="033">Piacenza</option>
+<option value="050">Pisa</option>
+<option value="047">Pistoia</option>
+<option value="093">Pordenone</option>
+<option value="076">Potenza</option>
+<option value="100">Prato</option>
+<option value="088">Ragusa</option>
+<option value="039">Ravenna</option>
+<option value="080">Reggio di Calabria</option>
+<option value="035">Reggio nell'Emilia</option>
+<option value="057">Rieti</option>
+<option value="099">Rimini</option>
+<option value="058">Roma</option>
+<option value="029">Rovigo</option>
+<option value="065">Salerno</option>
+<option value="090">Sassari</option>
+<option value="009">Savona</option>
+<option value="052">Siena</option>
+<option value="089">Siracusa</option>
+<option value="014">Sondrio</option>
+<option value="111">Sud Sardegna</option>
+<option value="073">Taranto</option>
+<option value="067">Teramo</option>
+<option value="055">Terni</option>
+<option value="001">Torino</option>
+<option value="081">Trapani</option>
+<option value="022">Trento</option>
+<option value="026">Treviso</option>
+<option value="032">Trieste</option>
+<option value="030">Udine</option>
+<option value="007">Valle d'Aosta/Vallée d'Aoste</option>
+<option value="012">Varese</option>
+<option value="027">Venezia</option>
+<option value="103">Verbano-Cusio-Ossola</option>
+<option value="002">Vercelli</option>
+<option value="023">Verona</option>
+<option value="102">Vibo Valentia</option>
+<option value="024">Vicenza</option>
+<option value="056">Viterbo</option>
+                                    </select>
+                                </div>
+                                <div class="w3-half w3-mobile w3-padding"><!-- Regione -->
+                                    <label for="regione-1">Comune</label>
+                                    <select class="w3-select" name="regione" id="regione-1">
+
+<option value="" selected="selected">-</option>
+<option value="084001">Agrigento</option>
+<option value="084003">Aragona</option>
+<option value="084009">Cammarata</option>
+<option value="084010">Campobello di Licata</option>
+<option value="084011">Canicattì</option>
+<option value="084012">Casteltermini</option>
+<option value="084017">Favara</option>
+<option value="084018">Grotte</option>
+<option value="084020">Lampedusa e Linosa</option>
+<option value="084021">Licata</option>
+<option value="084023">Menfi</option>
+<option value="084026">Naro</option>
+<option value="084027">Palma di Montechiaro</option>
+<option value="084028">Porto Empedocle</option>
+<option value="084029">Racalmuto</option>
+<option value="084030">Raffadali</option>
+<option value="084031">Ravanusa</option>
+<option value="084033">Ribera</option>
+<option value="084034">Sambuca di Sicilia</option>
+<option value="084036">San Giovanni Gemini</option>
+<option value="084038">Santa Margherita di Belice</option>
+<option value="084041">Sciacca</option>
+                                    </select>
+                                </div>
+<!-- Fine: Rip/Reg -->
+                                        <!-- Include bottoni -->
+                                        <div class="w3-col w3-padding"><!-- Pulsanti -->
+                                            <input type="submit" id="btnricerca-1" class="w3-btn w3-istat-buttonsearch" name="btnricerca-1" value="Cerca">
+                                            <input type="reset" id="reset-1" class="w3-btn w3-light-gray" name="reset-1" value="Pulisci dati di ricerca">
+                                        </div>
+                                        <!-- Campi nascosti -->
+                                        <input type="hidden" name="hid-i" id="hid-i-1" value="PPC">
+                                        <input type="hidden" name="hid-a" id="hid-a-1" value="2024">
+                                        <input type="hidden" name="hid-l" id="hid-l-1" value="it">
+                                        <input type="hidden" name="hid-cat" id="hid-cat-1" value="PPC">
+                                        <input type="hidden" name="hid-dati" id="hid-dati-1" value="dati-form-1">
+                                        <input type="hidden" name="hid-tavola" id="hid-tavola-1" value="tavola-form-1">
+                                        <!-- Fine: Campi nascosti -->
+                                    </form>
+                                </div><!-- Fine Sezione 1 riga 1 (form ricerca 1) -->
+                                <div class="w3-row"  id="s-1_r-2"><!-- Sezione 1 riga 2 (risultati) -->
+                                    <div id="dati-form-1" class="w3-responsive w3-small w3-margin-top w3-margin-bottom"><!-- Tavola 1 -->
+
+                                        <table id="tavola-form-1" style="width: auto; float: left;">
+
+                                        </table>                                        <div class="notatavola" id="dati-form-1-nota">
+                                        </div>
+                                    </div><!-- Fine tavola 1 -->
+                                </div><!-- Fine Sezione 1 riga 2 (risultati) -->
+                                
+                            </div>
+                        </section><!-- Fine sezione -->
+                        <!-- Sezione 2: Terza sezione -->
+                        <section id="sezione-2">
+                            <div id="div-sezione-2">
+                                <div class="w3-row sezioni" id="s-2_r-1"><!-- Sezione 2 riga 1 -->
+                                    <form id="form-2" action="RPCCerca.php" method="POST"><!-- Form ricerca 2 -->
+                                        <!-- Area inclusa -->
+          <!-- Combo indicatori -->
+          <div class="w3-mobile w3-padding componenti w3-third" title="Selezionare l'indicatore">
+            <label for="indicatori">Indicatori</label>
+            <select class="w3-select" name="indicatori" id="indicatori">
+<option value="0">Tassi generici</option>
+<option value="1">Indicatori strutturali</option>
+            </select>
+          </div>
+          <!-- Fine Combo indicatori -->
+          <!-- Combo annoda -->
+          <div class="w3-mobile w3-padding w3-third" title="Selezionare l'anno iniziale">
+            <label for="annoda2">Anno iniziale</label>
+            <select class="w3-select" name="annoda" id="annoda2">
+
+<option value="2024">2024</option>
+<option value="2025">2025</option>
+<option value="2026">2026</option>
+<option value="2027">2027</option>
+<option value="2028">2028</option>
+<option value="2029">2029</option>
+<option value="2030">2030</option>
+<option value="2031">2031</option>
+<option value="2032">2032</option>
+<option value="2033">2033</option>
+<option value="2034">2034</option>
+<option value="2035">2035</option>
+<option value="2036">2036</option>
+<option value="2037">2037</option>
+<option value="2038">2038</option>
+<option value="2039">2039</option>
+<option value="2040">2040</option>
+<option value="2041">2041</option>
+<option value="2042">2042</option>
+<option value="2043">2043</option>
+<option value="2044">2044</option>
+<option value="2045">2045</option>
+<option value="2046">2046</option>
+<option value="2047">2047</option>
+<option value="2048">2048</option>
+<option value="2049">2049</option>
+<option value="2050">2050</option>
+            </select>
+          </div>
+          <!-- Fine Combo annoda -->
+          <!-- Combo annoa -->
+          <div class="w3-mobile w3-padding w3-third" title="Selezionare l'anno finale">
+            <label for="annoa2">Anno finale</label>
+            <select class="w3-select" name="annoa" id="annoa2">
+
+<option value="2050">2050</option>
+<option value="2049">2049</option>
+<option value="2048">2048</option>
+<option value="2047">2047</option>
+<option value="2046">2046</option>
+<option value="2045">2045</option>
+<option value="2044">2044</option>
+<option value="2043">2043</option>
+<option value="2042">2042</option>
+<option value="2041">2041</option>
+<option value="2040">2040</option>
+<option value="2039">2039</option>
+<option value="2038">2038</option>
+<option value="2037">2037</option>
+<option value="2036">2036</option>
+<option value="2035">2035</option>
+<option value="2034">2034</option>
+<option value="2033">2033</option>
+<option value="2032">2032</option>
+<option value="2031">2031</option>
+<option value="2030">2030</option>
+<option value="2029">2029</option>
+<option value="2028">2028</option>
+<option value="2027">2027</option>
+<option value="2026">2026</option>
+<option value="2025">2025</option>
+<option value="2024">2024</option>
+            </select>
+          </div>
+          <!-- Fine Combo annoa -->
+<!-- Rip/Reg -->
+                                <div class="w3-half w3-mobile w3-padding"><!-- Ripartizione -->
+                                    <label for="ripartizione-2">Provincia</label>
+                                    <select class="w3-select" name="ripartizione" id="ripartizione-2" required>
+
+<option value="084">Agrigento</option>
+<option value="006">Alessandria</option>
+<option value="042">Ancona</option>
+<option value="051">Arezzo</option>
+<option value="044">Ascoli Piceno</option>
+<option value="005">Asti</option>
+<option value="064">Avellino</option>
+<option value="072">Bari</option>
+<option value="110">Barletta-Andria-Trani</option>
+<option value="025">Belluno</option>
+<option value="062">Benevento</option>
+<option value="016">Bergamo</option>
+<option value="096">Biella</option>
+<option value="037">Bologna</option>
+<option value="021">Bolzano/Bozen</option>
+<option value="017">Brescia</option>
+<option value="074">Brindisi</option>
+<option value="092">Cagliari</option>
+<option value="085">Caltanissetta</option>
+<option value="070">Campobasso</option>
+<option value="061">Caserta</option>
+<option value="087">Catania</option>
+<option value="079">Catanzaro</option>
+<option value="069">Chieti</option>
+<option value="013">Como</option>
+<option value="078">Cosenza</option>
+<option value="019">Cremona</option>
+<option value="101">Crotone</option>
+<option value="004">Cuneo</option>
+<option value="086">Enna</option>
+<option value="109">Fermo</option>
+<option value="038">Ferrara</option>
+<option value="048">Firenze</option>
+<option value="071">Foggia</option>
+<option value="040">Forlì-Cesena</option>
+<option value="060">Frosinone</option>
+<option value="010">Genova</option>
+<option value="031">Gorizia</option>
+<option value="053">Grosseto</option>
+<option value="008">Imperia</option>
+<option value="094">Isernia</option>
+<option value="066">L'Aquila</option>
+<option value="011">La Spezia</option>
+<option value="059">Latina</option>
+<option value="075">Lecce</option>
+<option value="097">Lecco</option>
+<option value="049">Livorno</option>
+<option value="098">Lodi</option>
+<option value="046">Lucca</option>
+<option value="043">Macerata</option>
+<option value="020">Mantova</option>
+<option value="045">Massa-Carrara</option>
+<option value="077">Matera</option>
+<option value="083">Messina</option>
+<option value="015">Milano</option>
+<option value="036">Modena</option>
+<option value="108">Monza e della Brianza</option>
+<option value="063">Napoli</option>
+<option value="003">Novara</option>
+<option value="091">Nuoro</option>
+<option value="095">Oristano</option>
+<option value="028">Padova</option>
+<option value="082">Palermo</option>
+<option value="034">Parma</option>
+<option value="018">Pavia</option>
+<option value="054">Perugia</option>
+<option value="041">Pesaro e Urbino</option>
+<option value="068">Pescara</option>
+<option value="033">Piacenza</option>
+<option value="050">Pisa</option>
+<option value="047">Pistoia</option>
+<option value="093">Pordenone</option>
+<option value="076">Potenza</option>
+<option value="100">Prato</option>
+<option value="088">Ragusa</option>
+<option value="039">Ravenna</option>
+<option value="080">Reggio di Calabria</option>
+<option value="035">Reggio nell'Emilia</option>
+<option value="057">Rieti</option>
+<option value="099">Rimini</option>
+<option value="058">Roma</option>
+<option value="029">Rovigo</option>
+<option value="065">Salerno</option>
+<option value="090">Sassari</option>
+<option value="009">Savona</option>
+<option value="052">Siena</option>
+<option value="089">Siracusa</option>
+<option value="014">Sondrio</option>
+<option value="111">Sud Sardegna</option>
+<option value="073">Taranto</option>
+<option value="067">Teramo</option>
+<option value="055">Terni</option>
+<option value="001">Torino</option>
+<option value="081">Trapani</option>
+<option value="022">Trento</option>
+<option value="026">Treviso</option>
+<option value="032">Trieste</option>
+<option value="030">Udine</option>
+<option value="007">Valle d'Aosta/Vallée d'Aoste</option>
+<option value="012">Varese</option>
+<option value="027">Venezia</option>
+<option value="103">Verbano-Cusio-Ossola</option>
+<option value="002">Vercelli</option>
+<option value="023">Verona</option>
+<option value="102">Vibo Valentia</option>
+<option value="024">Vicenza</option>
+<option value="056">Viterbo</option>
+                                    </select>
+                                </div>
+                                <div class="w3-half w3-mobile w3-padding"><!-- Regione -->
+                                    <label for="regione-2">Comune</label>
+                                    <select class="w3-select" name="regione" id="regione-2">
+
+<option value="" selected="selected">-</option>
+<option value="084001">Agrigento</option>
+<option value="084003">Aragona</option>
+<option value="084009">Cammarata</option>
+<option value="084010">Campobello di Licata</option>
+<option value="084011">Canicattì</option>
+<option value="084012">Casteltermini</option>
+<option value="084017">Favara</option>
+<option value="084018">Grotte</option>
+<option value="084020">Lampedusa e Linosa</option>
+<option value="084021">Licata</option>
+<option value="084023">Menfi</option>
+<option value="084026">Naro</option>
+<option value="084027">Palma di Montechiaro</option>
+<option value="084028">Porto Empedocle</option>
+<option value="084029">Racalmuto</option>
+<option value="084030">Raffadali</option>
+<option value="084031">Ravanusa</option>
+<option value="084033">Ribera</option>
+<option value="084034">Sambuca di Sicilia</option>
+<option value="084036">San Giovanni Gemini</option>
+<option value="084038">Santa Margherita di Belice</option>
+<option value="084041">Sciacca</option>
+                                    </select>
+                                </div>
+<!-- Fine: Rip/Reg -->
+                                        <!-- Include bottoni -->
+                                        <div class="w3-col w3-padding"><!-- Pulsanti -->
+                                            <input type="submit" id="btnricerca-2" class="w3-btn w3-istat-buttonsearch" name="btnricerca-2" value="Cerca">
+                                            <input type="reset" id="reset-2" class="w3-btn w3-light-gray" name="reset-2" value="Pulisci dati di ricerca">
+                                        </div>
+                                        <!-- Campi nascosti -->
+                                        <input type="hidden" name="hid-i" id="hid-i-2" value="PPC">
+                                        <input type="hidden" name="hid-a" id="hid-a-2" value="2024">
+                                        <input type="hidden" name="hid-l" id="hid-l-2" value="it">
+                                        <input type="hidden" name="hid-cat" id="hid-cat-2" value="PPC">
+                                        <input type="hidden" name="hid-dati" id="hid-dati-2" value="dati-form-2">
+                                        <input type="hidden" name="hid-tavola" id="hid-tavola-2" value="tavola-form-2">
+                                        <!-- Fine: Campi nascosti -->
+                                    </form>
+                                </div><!-- Fine Sezione 2 riga 1 (form ricerca 2) -->
+                                <div class="w3-row"  id="s-2_r-2"><!-- Sezione 2 riga 2 (risultati) -->
+                                    <div id="dati-form-2" class="w3-responsive w3-small w3-margin-top w3-margin-bottom"><!-- Tavola 2 -->
+
+                                        <table id="tavola-form-2" style="width: auto; float: left;">
+
+                                        </table>                                        <div class="notatavola" id="dati-form-2-nota">
+                                        </div>
+                                    </div><!-- Fine tavola 2 -->
+                                </div><!-- Fine Sezione 2 riga 2 (risultati) -->
+                                
+                            </div>
+                        </section><!-- Fine sezione -->
+                        <!-- Sezione 3: Sezione download -->
+                        <section id="sezione-3">
+                            <div id="div-sezione-3">
+                                <div class="w3-row sezioni" id="s-3_r-1"><!-- Sezione 3 riga 1 -->
+                                        <!-- Area inclusa -->
+<div id="ad_area-3"><!-- Inizio area download -->
+    <table id="areadownload" class="w3-table w3-left-align">
+        <caption class="w3-left-align" id="ad_titolo-3">
+            I file sono in formato csv per essere facilmente elaborati attraverso l'uso di fogli elettronici e possono essere prelevati nel formato compresso ZIP.        </caption>
+        <thead>
+        </thead>
+        <tbody id="ad_tab-3">
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Popolazione per sesso e classi quinquennali di età al 1° gennaio, tutti gli anni di previsione</div>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Tutte le province</td>
+                <td class="w3-center"><a title="Previsioni_comunali_popolazione_per_eta-Province.csv.zip (zip)" href="../data/previsionicomunali/Previsioni_comunali_popolazione_per_eta-Province.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Piemonte</td>
+                <td class="w3-center"><a title="Previsioni_comunali_popolazione_per_eta-Comuni_Piemonte.csv.zip (zip)" href="../data/previsionicomunali/Previsioni_comunali_popolazione_per_eta-Comuni_Piemonte.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Valle d'Aosta/Vallée d'Aoste</td>
+                <td class="w3-center"><a title="Previsioni_comunali_popolazione_per_eta-Comuni_Valle_dAosta-Vallee_dAoste.csv.zip (zip)" href="../data/previsionicomunali/Previsioni_comunali_popolazione_per_eta-Comuni_Valle_dAosta-Vallee_dAoste.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Lombardia</td>
+                <td class="w3-center"><a title="Previsioni_comunali_popolazione_per_eta-Comuni_Lombardia.csv.zip (zip)" href="../data/previsionicomunali/Previsioni_comunali_popolazione_per_eta-Comuni_Lombardia.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Trentino-Alto Adige/Südtirol</td>
+                <td class="w3-center"><a title="Previsioni_comunali_popolazione_per_eta-Comuni_Trentino-Alto_Adige-Sudtirol.csv.zip (zip)" href="../data/previsionicomunali/Previsioni_comunali_popolazione_per_eta-Comuni_Trentino-Alto_Adige-Sudtirol.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Veneto</td>
+                <td class="w3-center"><a title="Previsioni_comunali_popolazione_per_eta-Comuni_Veneto.csv.zip (zip)" href="../data/previsionicomunali/Previsioni_comunali_popolazione_per_eta-Comuni_Veneto.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Friuli-Venezia Giulia</td>
+                <td class="w3-center"><a title="Previsioni_comunali_popolazione_per_eta-Comuni_Friuli-Venezia_Giulia.csv.zip (zip)" href="../data/previsionicomunali/Previsioni_comunali_popolazione_per_eta-Comuni_Friuli-Venezia_Giulia.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Liguria</td>
+                <td class="w3-center"><a title="Previsioni_comunali_popolazione_per_eta-Comuni_Liguria.csv.zip (zip)" href="../data/previsionicomunali/Previsioni_comunali_popolazione_per_eta-Comuni_Liguria.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Emilia-Romagna</td>
+                <td class="w3-center"><a title="Previsioni_comunali_popolazione_per_eta-Comuni_Emilia-Romagna.csv.zip (zip)" href="../data/previsionicomunali/Previsioni_comunali_popolazione_per_eta-Comuni_Emilia-Romagna.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Toscana</td>
+                <td class="w3-center"><a title="Previsioni_comunali_popolazione_per_eta-Comuni_Toscana.csv.zip (zip)" href="../data/previsionicomunali/Previsioni_comunali_popolazione_per_eta-Comuni_Toscana.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Umbria</td>
+                <td class="w3-center"><a title="Previsioni_comunali_popolazione_per_eta-Comuni_Umbria.csv.zip (zip)" href="../data/previsionicomunali/Previsioni_comunali_popolazione_per_eta-Comuni_Umbria.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Marche</td>
+                <td class="w3-center"><a title="Previsioni_comunali_popolazione_per_eta-Comuni_Marche.csv.zip (zip)" href="../data/previsionicomunali/Previsioni_comunali_popolazione_per_eta-Comuni_Marche.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Lazio</td>
+                <td class="w3-center"><a title="Previsioni_comunali_popolazione_per_eta-Comuni_Lazio.csv.zip (zip)" href="../data/previsionicomunali/Previsioni_comunali_popolazione_per_eta-Comuni_Lazio.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Abruzzo</td>
+                <td class="w3-center"><a title="Previsioni_comunali_popolazione_per_eta-Comuni_Abruzzo.csv.zip (zip)" href="../data/previsionicomunali/Previsioni_comunali_popolazione_per_eta-Comuni_Abruzzo.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Molise</td>
+                <td class="w3-center"><a title="Previsioni_comunali_popolazione_per_eta-Comuni_Molise.csv.zip (zip)" href="../data/previsionicomunali/Previsioni_comunali_popolazione_per_eta-Comuni_Molise.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Campania</td>
+                <td class="w3-center"><a title="Previsioni_comunali_popolazione_per_eta-Comuni_Campania.csv.zip (zip)" href="../data/previsionicomunali/Previsioni_comunali_popolazione_per_eta-Comuni_Campania.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Puglia</td>
+                <td class="w3-center"><a title="Previsioni_comunali_popolazione_per_eta-Comuni_Puglia.csv.zip (zip)" href="../data/previsionicomunali/Previsioni_comunali_popolazione_per_eta-Comuni_Puglia.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Basilicata</td>
+                <td class="w3-center"><a title="Previsioni_comunali_popolazione_per_eta-Comuni_Basilicata.csv.zip (zip)" href="../data/previsionicomunali/Previsioni_comunali_popolazione_per_eta-Comuni_Basilicata.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Calabria</td>
+                <td class="w3-center"><a title="Previsioni_comunali_popolazione_per_eta-Comuni_Calabria.csv.zip (zip)" href="../data/previsionicomunali/Previsioni_comunali_popolazione_per_eta-Comuni_Calabria.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Sicilia</td>
+                <td class="w3-center"><a title="Previsioni_comunali_popolazione_per_eta-Comuni_Sicilia.csv.zip (zip)" href="../data/previsionicomunali/Previsioni_comunali_popolazione_per_eta-Comuni_Sicilia.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Sardegna</td>
+                <td class="w3-center"><a title="Previsioni_comunali_popolazione_per_eta-Comuni_Sardegna.csv.zip (zip)" href="../data/previsionicomunali/Previsioni_comunali_popolazione_per_eta-Comuni_Sardegna.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Componenti del bilancio demografico della popolazione residente per provincia e comune</div>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Tutte le province</td>
+                <td class="w3-center"><a title="Componenti_del_bilancio_demografico-Province.csv.zip (zip)" href="../data/previsionicomunali/Componenti_del_bilancio_demografico-Province.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Piemonte</td>
+                <td class="w3-center"><a title="Componenti_del_bilancio_demografico-Comuni_Piemonte.csv.zip (zip)" href="../data/previsionicomunali/Componenti_del_bilancio_demografico-Comuni_Piemonte.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Valle d'Aosta/Vallée d'Aoste</td>
+                <td class="w3-center"><a title="Componenti_del_bilancio_demografico-Comuni_Valle_dAosta-Vallee_dAoste.csv.zip (zip)" href="../data/previsionicomunali/Componenti_del_bilancio_demografico-Comuni_Valle_dAosta-Vallee_dAoste.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Lombardia</td>
+                <td class="w3-center"><a title="Componenti_del_bilancio_demografico-Comuni_Lombardia.csv.zip (zip)" href="../data/previsionicomunali/Componenti_del_bilancio_demografico-Comuni_Lombardia.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Trentino-Alto Adige/Südtirol</td>
+                <td class="w3-center"><a title="Componenti_del_bilancio_demografico-Comuni_Trentino-Alto_Adige-Sudtirol.csv.zip (zip)" href="../data/previsionicomunali/Componenti_del_bilancio_demografico-Comuni_Trentino-Alto_Adige-Sudtirol.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Veneto</td>
+                <td class="w3-center"><a title="Componenti_del_bilancio_demografico-Comuni_Veneto.csv.zip (zip)" href="../data/previsionicomunali/Componenti_del_bilancio_demografico-Comuni_Veneto.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Friuli-Venezia Giulia</td>
+                <td class="w3-center"><a title="Componenti_del_bilancio_demografico-Comuni_Friuli-Venezia_Giulia.csv.zip (zip)" href="../data/previsionicomunali/Componenti_del_bilancio_demografico-Comuni_Friuli-Venezia_Giulia.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Liguria</td>
+                <td class="w3-center"><a title="Componenti_del_bilancio_demografico-Comuni_Liguria.csv.zip (zip)" href="../data/previsionicomunali/Componenti_del_bilancio_demografico-Comuni_Liguria.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Emilia-Romagna</td>
+                <td class="w3-center"><a title="Componenti_del_bilancio_demografico-Comuni_Emilia-Romagna.csv.zip (zip)" href="../data/previsionicomunali/Componenti_del_bilancio_demografico-Comuni_Emilia-Romagna.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Toscana</td>
+                <td class="w3-center"><a title="Componenti_del_bilancio_demografico-Comuni_Toscana.csv.zip (zip)" href="../data/previsionicomunali/Componenti_del_bilancio_demografico-Comuni_Toscana.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Umbria</td>
+                <td class="w3-center"><a title="Componenti_del_bilancio_demografico-Comuni_Umbria.csv.zip (zip)" href="../data/previsionicomunali/Componenti_del_bilancio_demografico-Comuni_Umbria.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Marche</td>
+                <td class="w3-center"><a title="Componenti_del_bilancio_demografico-Comuni_Marche.csv.zip (zip)" href="../data/previsionicomunali/Componenti_del_bilancio_demografico-Comuni_Marche.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Lazio</td>
+                <td class="w3-center"><a title="Componenti_del_bilancio_demografico-Comuni_Lazio.csv.zip (zip)" href="../data/previsionicomunali/Componenti_del_bilancio_demografico-Comuni_Lazio.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Abruzzo</td>
+                <td class="w3-center"><a title="Componenti_del_bilancio_demografico-Comuni_Abruzzo.csv.zip (zip)" href="../data/previsionicomunali/Componenti_del_bilancio_demografico-Comuni_Abruzzo.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Molise</td>
+                <td class="w3-center"><a title="Componenti_del_bilancio_demografico-Comuni_Molise.csv.zip (zip)" href="../data/previsionicomunali/Componenti_del_bilancio_demografico-Comuni_Molise.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Campania</td>
+                <td class="w3-center"><a title="Componenti_del_bilancio_demografico-Comuni_Campania.csv.zip (zip)" href="../data/previsionicomunali/Componenti_del_bilancio_demografico-Comuni_Campania.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Puglia</td>
+                <td class="w3-center"><a title="Componenti_del_bilancio_demografico-Comuni_Puglia.csv.zip (zip)" href="../data/previsionicomunali/Componenti_del_bilancio_demografico-Comuni_Puglia.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Basilicata</td>
+                <td class="w3-center"><a title="Componenti_del_bilancio_demografico-Comuni_Basilicata.csv.zip (zip)" href="../data/previsionicomunali/Componenti_del_bilancio_demografico-Comuni_Basilicata.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Calabria</td>
+                <td class="w3-center"><a title="Componenti_del_bilancio_demografico-Comuni_Calabria.csv.zip (zip)" href="../data/previsionicomunali/Componenti_del_bilancio_demografico-Comuni_Calabria.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Sicilia</td>
+                <td class="w3-center"><a title="Componenti_del_bilancio_demografico-Comuni_Sicilia.csv.zip (zip)" href="../data/previsionicomunali/Componenti_del_bilancio_demografico-Comuni_Sicilia.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Sardegna</td>
+                <td class="w3-center"><a title="Componenti_del_bilancio_demografico-Comuni_Sardegna.csv.zip (zip)" href="../data/previsionicomunali/Componenti_del_bilancio_demografico-Comuni_Sardegna.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Tassi generici del movimento demografico per provincia e comune</div>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Tutte le province</td>
+                <td class="w3-center"><a title="Tassi_generici_del_movimento_demografico-Province.csv.zip (zip)" href="../data/previsionicomunali/Tassi_generici_del_movimento_demografico-Province.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Piemonte</td>
+                <td class="w3-center"><a title="Tassi_generici_del_movimento_demografico-Comuni_Piemonte.csv.zip (zip)" href="../data/previsionicomunali/Tassi_generici_del_movimento_demografico-Comuni_Piemonte.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Valle d'Aosta/Vallée d'Aoste</td>
+                <td class="w3-center"><a title="Tassi_generici_del_movimento_demografico-Comuni_Valle_dAosta-Vallee_dAoste.csv.zip (zip)" href="../data/previsionicomunali/Tassi_generici_del_movimento_demografico-Comuni_Valle_dAosta-Vallee_dAoste.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Lombardia</td>
+                <td class="w3-center"><a title="Tassi_generici_del_movimento_demografico-Comuni_Lombardia.csv.zip (zip)" href="../data/previsionicomunali/Tassi_generici_del_movimento_demografico-Comuni_Lombardia.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Trentino-Alto Adige/Südtirol</td>
+                <td class="w3-center"><a title="Tassi_generici_del_movimento_demografico-Comuni_Trentino-Alto_Adige-Sudtirol.csv.zip (zip)" href="../data/previsionicomunali/Tassi_generici_del_movimento_demografico-Comuni_Trentino-Alto_Adige-Sudtirol.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Veneto</td>
+                <td class="w3-center"><a title="Tassi_generici_del_movimento_demografico-Comuni_Veneto.csv.zip (zip)" href="../data/previsionicomunali/Tassi_generici_del_movimento_demografico-Comuni_Veneto.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Friuli-Venezia Giulia</td>
+                <td class="w3-center"><a title="Tassi_generici_del_movimento_demografico-Comuni_Friuli-Venezia_Giulia.csv.zip (zip)" href="../data/previsionicomunali/Tassi_generici_del_movimento_demografico-Comuni_Friuli-Venezia_Giulia.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Liguria</td>
+                <td class="w3-center"><a title="Tassi_generici_del_movimento_demografico-Comuni_Liguria.csv.zip (zip)" href="../data/previsionicomunali/Tassi_generici_del_movimento_demografico-Comuni_Liguria.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Emilia-Romagna</td>
+                <td class="w3-center"><a title="Tassi_generici_del_movimento_demografico-Comuni_Emilia-Romagna.csv.zip (zip)" href="../data/previsionicomunali/Tassi_generici_del_movimento_demografico-Comuni_Emilia-Romagna.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Toscana</td>
+                <td class="w3-center"><a title="Tassi_generici_del_movimento_demografico-Comuni_Toscana.csv.zip (zip)" href="../data/previsionicomunali/Tassi_generici_del_movimento_demografico-Comuni_Toscana.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Umbria</td>
+                <td class="w3-center"><a title="Tassi_generici_del_movimento_demografico-Comuni_Umbria.csv.zip (zip)" href="../data/previsionicomunali/Tassi_generici_del_movimento_demografico-Comuni_Umbria.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Marche</td>
+                <td class="w3-center"><a title="Tassi_generici_del_movimento_demografico-Comuni_Marche.csv.zip (zip)" href="../data/previsionicomunali/Tassi_generici_del_movimento_demografico-Comuni_Marche.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Lazio</td>
+                <td class="w3-center"><a title="Tassi_generici_del_movimento_demografico-Comuni_Lazio.csv.zip (zip)" href="../data/previsionicomunali/Tassi_generici_del_movimento_demografico-Comuni_Lazio.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Abruzzo</td>
+                <td class="w3-center"><a title="Tassi_generici_del_movimento_demografico-Comuni_Abruzzo.csv.zip (zip)" href="../data/previsionicomunali/Tassi_generici_del_movimento_demografico-Comuni_Abruzzo.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Molise</td>
+                <td class="w3-center"><a title="Tassi_generici_del_movimento_demografico-Comuni_Molise.csv.zip (zip)" href="../data/previsionicomunali/Tassi_generici_del_movimento_demografico-Comuni_Molise.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Campania</td>
+                <td class="w3-center"><a title="Tassi_generici_del_movimento_demografico-Comuni_Campania.csv.zip (zip)" href="../data/previsionicomunali/Tassi_generici_del_movimento_demografico-Comuni_Campania.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Puglia</td>
+                <td class="w3-center"><a title="Tassi_generici_del_movimento_demografico-Comuni_Puglia.csv.zip (zip)" href="../data/previsionicomunali/Tassi_generici_del_movimento_demografico-Comuni_Puglia.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Basilicata</td>
+                <td class="w3-center"><a title="Tassi_generici_del_movimento_demografico-Comuni_Basilicata.csv.zip (zip)" href="../data/previsionicomunali/Tassi_generici_del_movimento_demografico-Comuni_Basilicata.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Calabria</td>
+                <td class="w3-center"><a title="Tassi_generici_del_movimento_demografico-Comuni_Calabria.csv.zip (zip)" href="../data/previsionicomunali/Tassi_generici_del_movimento_demografico-Comuni_Calabria.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Sicilia</td>
+                <td class="w3-center"><a title="Tassi_generici_del_movimento_demografico-Comuni_Sicilia.csv.zip (zip)" href="../data/previsionicomunali/Tassi_generici_del_movimento_demografico-Comuni_Sicilia.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Sardegna</td>
+                <td class="w3-center"><a title="Tassi_generici_del_movimento_demografico-Comuni_Sardegna.csv.zip (zip)" href="../data/previsionicomunali/Tassi_generici_del_movimento_demografico-Comuni_Sardegna.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Principali indicatori demografici della popolazione residente per provincia e comune</div>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Tutte le province</td>
+                <td class="w3-center"><a title="Principali_indicatori_strutturali-Province.csv.zip (zip)" href="../data/previsionicomunali/Principali_indicatori_strutturali-Province.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Piemonte</td>
+                <td class="w3-center"><a title="Principali_indicatori_strutturali-Comuni_Piemonte.csv.zip (zip)" href="../data/previsionicomunali/Principali_indicatori_strutturali-Comuni_Piemonte.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Valle d'Aosta/Vallée d'Aoste</td>
+                <td class="w3-center"><a title="Principali_indicatori_strutturali-Comuni_Valle_dAosta-Vallee_dAoste.csv.zip (zip)" href="../data/previsionicomunali/Principali_indicatori_strutturali-Comuni_Valle_dAosta-Vallee_dAoste.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Lombardia</td>
+                <td class="w3-center"><a title="Principali_indicatori_strutturali-Comuni_Lombardia.csv.zip (zip)" href="../data/previsionicomunali/Principali_indicatori_strutturali-Comuni_Lombardia.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Trentino-Alto Adige/Südtirol</td>
+                <td class="w3-center"><a title="Principali_indicatori_strutturali-Comuni_Trentino-Alto_Adige-Sudtirol.csv.zip (zip)" href="../data/previsionicomunali/Principali_indicatori_strutturali-Comuni_Trentino-Alto_Adige-Sudtirol.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Veneto</td>
+                <td class="w3-center"><a title="Principali_indicatori_strutturali-Comuni_Veneto.csv.zip (zip)" href="../data/previsionicomunali/Principali_indicatori_strutturali-Comuni_Veneto.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Friuli-Venezia Giulia</td>
+                <td class="w3-center"><a title="Principali_indicatori_strutturali-Comuni_Friuli-Venezia_Giulia.csv.zip (zip)" href="../data/previsionicomunali/Principali_indicatori_strutturali-Comuni_Friuli-Venezia_Giulia.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Liguria</td>
+                <td class="w3-center"><a title="Principali_indicatori_strutturali-Comuni_Liguria.csv.zip (zip)" href="../data/previsionicomunali/Principali_indicatori_strutturali-Comuni_Liguria.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Emilia-Romagna</td>
+                <td class="w3-center"><a title="Principali_indicatori_strutturali-Comuni_Emilia-Romagna.csv.zip (zip)" href="../data/previsionicomunali/Principali_indicatori_strutturali-Comuni_Emilia-Romagna.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Toscana</td>
+                <td class="w3-center"><a title="Principali_indicatori_strutturali-Comuni_Toscana.csv.zip (zip)" href="../data/previsionicomunali/Principali_indicatori_strutturali-Comuni_Toscana.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Umbria</td>
+                <td class="w3-center"><a title="Principali_indicatori_strutturali-Comuni_Umbria.csv.zip (zip)" href="../data/previsionicomunali/Principali_indicatori_strutturali-Comuni_Umbria.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Marche</td>
+                <td class="w3-center"><a title="Principali_indicatori_strutturali-Comuni_Marche.csv.zip (zip)" href="../data/previsionicomunali/Principali_indicatori_strutturali-Comuni_Marche.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Lazio</td>
+                <td class="w3-center"><a title="Principali_indicatori_strutturali-Comuni_Lazio.csv.zip (zip)" href="../data/previsionicomunali/Principali_indicatori_strutturali-Comuni_Lazio.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Abruzzo</td>
+                <td class="w3-center"><a title="Principali_indicatori_strutturali-Comuni_Abruzzo.csv.zip (zip)" href="../data/previsionicomunali/Principali_indicatori_strutturali-Comuni_Abruzzo.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Molise</td>
+                <td class="w3-center"><a title="Principali_indicatori_strutturali-Comuni_Molise.csv.zip (zip)" href="../data/previsionicomunali/Principali_indicatori_strutturali-Comuni_Molise.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Campania</td>
+                <td class="w3-center"><a title="Principali_indicatori_strutturali-Comuni_Campania.csv.zip (zip)" href="../data/previsionicomunali/Principali_indicatori_strutturali-Comuni_Campania.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Puglia</td>
+                <td class="w3-center"><a title="Principali_indicatori_strutturali-Comuni_Puglia.csv.zip (zip)" href="../data/previsionicomunali/Principali_indicatori_strutturali-Comuni_Puglia.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Basilicata</td>
+                <td class="w3-center"><a title="Principali_indicatori_strutturali-Comuni_Basilicata.csv.zip (zip)" href="../data/previsionicomunali/Principali_indicatori_strutturali-Comuni_Basilicata.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Calabria</td>
+                <td class="w3-center"><a title="Principali_indicatori_strutturali-Comuni_Calabria.csv.zip (zip)" href="../data/previsionicomunali/Principali_indicatori_strutturali-Comuni_Calabria.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Sicilia</td>
+                <td class="w3-center"><a title="Principali_indicatori_strutturali-Comuni_Sicilia.csv.zip (zip)" href="../data/previsionicomunali/Principali_indicatori_strutturali-Comuni_Sicilia.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="w100">Comuni per regione - Sardegna</td>
+                <td class="w3-center"><a title="Principali_indicatori_strutturali-Comuni_Sardegna.csv.zip (zip)" href="../data/previsionicomunali/Principali_indicatori_strutturali-Comuni_Sardegna.csv.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt=" (zip)"></a></td>
+            </tr>
+        </tbody>
+    </table>
+</div><!-- Fine area download -->
+                                </div><!-- Fine Sezione 3 riga 1 (form ricerca 3) -->
+                                
+                            </div>
+                        </section><!-- Fine sezione -->
+                        <!-- Sezione 4: Sezione descrizione -->
+                        <section id="sezione-4">
+                            <div id="div-sezione-4">
+                                <div class="w3-row sezioni" id="s-4_r-1"><!-- Sezione 4 riga 1 -->
+                                        <!-- Area inclusa -->
+<div id="ad_area-4" class="w3-container"><!-- Inizio area note -->
+    <div class="l12 m12 s12 testonote">
+    <h3>Previsioni demografiche comunali 1° gennaio 2024-2050</h3>
+    <p>Gli output previsivi sono resi disponibili in tre modalit&agrave;: popolazione per sesso e classi quinquennali di et&agrave;, componenti del bilancio demografico e principali indicatori demografici. I Comuni considerati nello studio sono 7.896, ossia quelli esistenti al 1&deg; gennaio 2024.<br />
+I dati sono direttamente scaricabili dal sito per tutte le Province, per i Comuni capoluoghi di Provincia e per tutti i Comuni, pur non capoluoghi, che superino i 5mila abitanti al 1&deg; gennaio 2024, relativi a 2377 Comuni. L&rsquo;Istat mette inoltre a disposizione degli utenti i dati inerenti tutti gli altri Comuni nel loro insieme o per qualunque genere di aggregazione sovracomunale dietro apposita richiesta da rivolgere al contact center (<a href="https://contact.istat.it">https://contact.istat.it/</a>).<br />
+Le ipotesi evolutive riguardo alla fecondit&agrave;, alla sopravvivenza e alla migratoriet&agrave; nei diversi Comuni sono derivate dalle previsioni regionali, secondo un approccio di ridistribuzione dall&rsquo;alto verso il basso. I risultati finali delle previsioni comunali collimano quindi con quelli regionali.<br />
+Per quanto l&rsquo;aggancio tra il modello previsivo regionale e quello comunale sia in grado di assicurare non solo coerenza di risultato ma anche un quadro globale di riferimento per l&rsquo;evoluzione demografica di tutti i Comuni, i dati del presente studio, soprattutto nel lungo termine, vanno trattati con estrema cautela. Le previsioni demografiche divengono, infatti, tanto pi&ugrave; incerte quanto pi&ugrave; ci si allontana dalla base di partenza, in particolar modo in piccole realt&agrave; geografiche come quelle qui contemplate. Va parimenti sottolineato che le previsioni demografiche rappresentano un esercizio di tipo what-if. Sono cio&egrave; elaborazioni nelle quali i calcoli effettuati mostrano una particolare evoluzione della popolazione che &egrave; frutto delle specifiche ipotesi adottate riguardo al comportamento demografico.<br />
+Un quadro informativo pi&ugrave; dettagliato sul prodotto &egrave; disponibile al seguente <a href="https://www.istat.it/comunicato-stampa/previsioni-della-popolazione-residente-e-delle-famiglie-base-1-1-2024/">link</a>.</p>
+    </div>
+</div><!-- Fine area note -->
+                                </div><!-- Fine Sezione 4 riga 1 (form ricerca 4) -->
+                                
+                            </div>
+                        </section><!-- Fine sezione -->
+                        <!-- Sezione 5: Sezione glossario -->
+                        <section id="sezione-5">
+                            <div id="div-sezione-5">
+                                <div class="w3-row sezioni" id="s-5_r-1"><!-- Sezione 5 riga 1 -->
+                                        <!-- Area inclusa -->
+<div id="ad_area-5" class="w3-container"><!-- Inizio area note -->
+    <div class="l12 m12 s12 testonote">
+    <h3>Previsioni demografiche comunali 1° gennaio 2024-2050</h3>
+    <p><strong>Campo di variazione (range): </strong>misura della variabilit&agrave; di un fenomeno quantitativo definita dalla differenza tra il valore massimo e il valore minimo osservato.</p>
+
+<p><strong>Coppia: </strong>due persone legate da relazione affettiva e sentimentale. Pu&ograve; essere formata da persone di sesso opposto o dello stesso sesso. I vincoli tra persone in coppia possono essere formali (coppia de iure: coniugati, uniti civilmente o conviventi di fatto ai sensi della legge 76/2016) o informali (coppia de facto).</p>
+
+<p><strong>Crescita naturale (tasso di): </strong>differenza tra il tasso di natalit&agrave; e il tasso di mortalit&agrave;.</p>
+
+<p><strong>Crescita totale (tasso di): </strong>somma del tasso migratorio netto totale e del tasso di crescita naturale.</p>
+
+<p><strong>Coorti componenti (modello): </strong>algoritmo di calcolo continuo che in modalit&agrave; iterativa simula l&rsquo;evoluzione dell&rsquo;equazione fondamentale della popolazione per classi di et&agrave;, consentendo di determinare le poste demografiche oggetto di previsione e di ottenere la popolazione superstite alla fine di ogni anno.</p>
+
+<p><strong>Decesso: </strong>cessazione di ogni segno di vita in un qualsiasi momento successivo alla nascita vitale.</p>
+
+<p><strong>Dipendenza anziani (indice di): </strong>rapporto tra la popolazione di 65 anni e pi&ugrave; e la popolazione di 15-64 anni, moltiplicato per 100.</p>
+
+<p><strong>Dipendenza strutturale (indice di): </strong>rapporto tra la popolazione in et&agrave; non attiva (0-14 anni e 65 anni e pi&ugrave;) e la popolazione in et&agrave; attiva (15-64 anni), moltiplicato per 100.</p>
+
+<p><strong>Emigratorio interno (tasso): </strong>rapporto tra il numero di cancellati per l&rsquo;interno e l&rsquo;ammontare medio della popolazione residente, moltiplicato per 1.000.</p>
+
+<p><strong>Emigratorio per l&rsquo;estero (tasso): </strong>rapporto tra il numero di cancellati per l&rsquo;estero e l&rsquo;ammontare medio della popolazione residente, moltiplicato per 1.000.</p>
+
+<p><strong>Et&agrave; media: </strong>et&agrave; media della popolazione detenuta a una certa data espressa in anni e decimi di anno.</p>
+
+<p><strong>Et&agrave; media al parto: </strong>et&agrave; media al parto delle madri espressa in anni e decimi di anno, calcolata considerando i soli nati vivi.</p>
+
+<p><strong>Famiglia: </strong>insieme di persone legate da vincoli di matrimonio, parentela, affinit&agrave;, adozione, tutela, affettivi, coabitanti e aventi dimora abituale nello stesso Comune. Pu&ograve; essere costituita anche da una sola persona.</p>
+
+<p><strong>Famiglie con nuclei: </strong>comprende le coppie con figli, le coppie senza figli, i genitori soli, le famiglie con due o pi&ugrave; nuclei.</p>
+
+<p><strong>Famiglie senza nuclei: </strong>comprende famiglie formate da una sola persona e le famiglie multipersonali, ossia che non costituiscono un nucleo familiare anche se composte da pi&ugrave; persone.</p>
+
+<p><strong>Fecondit&agrave; per et&agrave; (tasso specifico di): </strong>il rapporto tra il numero di nati vivi da donne di et&agrave; compresa tra x e x+1 e il numero medio di donne residenti di tali et&agrave; in un dato anno.</p>
+
+<p><strong>Immigratorio dall&rsquo;estero (tasso): </strong>rapporto tra il numero di iscritti dall&rsquo;estero e l&rsquo;ammontare medio della popolazione residente, moltiplicato per 1.000.</p>
+
+<p><strong>Immigratorio interno (tasso): </strong>rapporto tra il numero di iscritti dall&rsquo;interno e l&rsquo;ammontare medio della popolazione residente, moltiplicato per 1.000.</p>
+
+<p><strong>Intervallo predittivo (o di confidenza): </strong>intervallo associato a una variabile casuale ancora da osservare, con una specifica probabilit&agrave; che la variabile casuale vi ricada all&rsquo;interno.</p>
+
+<p><strong>Iscrizione e cancellazione anagrafica per trasferimento di residenza: </strong>iscrizione riguarda le persone trasferitesi in un Comune da altri Comuni o dall&#39;estero; la cancellazione riguarda le persone trasferitesi in altro Comune o all&#39;estero.<strong> </strong></p>
+
+<p><strong>Migratorio netto con l&rsquo;estero (tasso): </strong>differenza tra il tasso immigratorio dall&rsquo;estero e il tasso emigratorio con l&rsquo;estero.</p>
+
+<p><strong>Migratorio netto con l&rsquo;interno (tasso): </strong>differenza tra il tasso immigratorio dall&rsquo;interno e il tasso emigratorio per l&rsquo;interno<strong>. </strong></p>
+
+<p><strong>Migratorio netto totale (tasso): </strong>somma del tasso migratorio netto con l&rsquo;interno e del tasso migratorio netto con l&rsquo;estero.</p>
+
+<p><strong>Mortalit&agrave; (tasso di): </strong>rapporto tra il numero dei decessi nell&rsquo;anno e l&rsquo;ammontare medio della popolazione residente, moltiplicato per 1.000.</p>
+
+<p><strong>Nato vivo: </strong>prodotto del concepimento che, una volta espulso o completamente estratto dal corpo materno, indipendentemente dalla durata della gestazione, respiri o manifesti altro segno di vita.</p>
+
+<p><strong>Natalit&agrave; (tasso di): </strong>rapporto tra il numero dei nati vivi nell&rsquo;anno e l&rsquo;ammontare medio della popolazione residente, moltiplicato per 1.000.</p>
+
+<p><strong>Nucleo familiare: </strong>insieme delle persone che formano una relazione di coppia o di tipo genitore-figlio. Si intende la coppia coniugata, unita civilmente o convivente, senza figli o con figli celibi o nubili, o anche un solo genitore assieme ad uno o pi&ugrave; figli mai sposati. Nell&rsquo;ambito di una famiglia possono esistere uno o pi&ugrave; nuclei familiari, ma pu&ograve; anche non esservene nessuno, come nel caso delle famiglie formate da un membro isolato (famiglie monocomponenti) o pi&ugrave; membri isolati (altre persone residenti).</p>
+
+<p><strong>Numero medio di figli per donna: </strong>numero di figli che una donna metterebbe al mondo nel caso in cui, nel corso nella propria vita riproduttiva, fosse sottoposta al calendario di fecondit&agrave; (sotto forma di tassi specifici di fecondit&agrave; per et&agrave;) dell&rsquo;anno di osservazione.</p>
+
+<p><strong>Previsione: </strong>sviluppo atteso nel futuro.</p>
+
+<p><strong>Previsione demografica: </strong>elaborazione che mostra lo sviluppo futuro di una popolazione quando vengono assunte determinate ipotesi riguardo al futuro corso della mortalit&agrave;, della fecondit&agrave; e della migratoriet&agrave;.</p>
+
+<p><strong>Previsione demografica deterministica: </strong>elaborazione sul futuro sviluppo di una popolazione, riassumibile in una singola serie di valori ottenuti da un singolo set di ipotesi demografiche, che non riporta alcuna misura riguardo all&rsquo;incertezza usualmente associabile ai risultati.</p>
+
+<p><strong>Previsione demografica probabilistica: </strong>elaborazione sul futuro sviluppo di una popolazione, riassumibile in un set di valori o in una distribuzione di probabilit&agrave;, in cui le variabili utilizzate sono di natura casuale che non possono essere previste con certezza e in cui non tutte le ipotesi sono egualmente probabili.</p>
+
+<p><strong>Popolazione residente: </strong>costituita in ciascun Comune (e analogamente per altre ripartizioni territoriali) delle persone aventi dimora abituale nel Comune stesso. Non cessano di appartenere alla popolazione residente le persone temporaneamente dimoranti, in altro Comune o all&rsquo;estero, per l&rsquo;esercizio di occupazioni stagionali o per causa di durata limitata.</p>
+
+<p><strong>Probabilit&agrave; (prospettiva) di migrazione interregionale: </strong>probabilit&agrave; che un individuo di et&agrave; x (in anni compiuti al 1&deg; gennaio) sposti residenza tra due regioni prima che si concluda l&rsquo;anno.</p>
+
+<p><strong>Probabilit&agrave; (classica) di morte: </strong>probabilit&agrave; che un individuo di et&agrave; precisa x muoia prima del compimento del compleanno x+1.</p>
+
+<p><strong>Probabilit&agrave; (prospettiva) di morte: </strong>probabilit&agrave; che un individuo di et&agrave; x (in anni compiuti al 1&deg; gennaio) non sopravviva entro l&rsquo;anno.</p>
+
+<p><strong>Saldo migratorio con l&rsquo;estero: </strong>differenza tra il numero degli iscritti per trasferimento di residenza dall&rsquo;estero e il numero dei cancellati per trasferimento di residenza all&rsquo;estero.</p>
+
+<p><strong>Saldo migratorio interno: </strong>differenza tra il numero degli iscritti per trasferimento di residenza da altro Comune e il numero dei cancellati per trasferimento di residenza in altro Comune.</p>
+
+<p><strong>Saldo migratorio totale: </strong>somma del saldo migratorio con l&rsquo;estero e del saldo migratorio interno.</p>
+
+<p><strong>Saldo naturale (o dinamica naturale): </strong>differenza tra il numero di nascite e il numero di decessi.</p>
+
+<p><strong>Saldo totale: </strong>somma del saldo naturale e del saldo migratorio totale.</p>
+
+<p><strong>Scenario previsivo: </strong>descrizione del contesto, anche concettuale, nel quale la popolazione viene proiettata. In un approccio deterministico normalmente si riferisce all&rsquo;ipotesi definita principale o centrale. In uno stocastico pu&ograve; riferirsi all&rsquo;ipotesi identificata come media o mediana.</p>
+
+<p><strong>Simulazione:</strong> implementazione quantitativa di un singolo set di ipotesi demografiche da lanciare nel modello coorti-componenti al fine di ottenere un singolo set di previsioni demografiche.<strong> </strong></p>
+
+<p><strong>Speranza di vita alla nascita (o vita media): </strong>numero medio di anni che una persona pu&ograve; contare di vivere dalla nascita nell&rsquo;ipotesi in cui, nel corso della propria esistenza, fosse sottoposta ai rischi di mortalit&agrave; per et&agrave; dell&rsquo;anno di osservazione.<strong> </strong></p>
+
+<p><strong>Speranza di vita all&rsquo;et&agrave; &ldquo;x&rdquo;: </strong>numero medio di anni che una persona di et&agrave; compiuta &ldquo;x&rdquo; pu&ograve; contare di sopravvivere nell&rsquo;ipotesi in cui, nel corso della successiva esistenza, fosse sottoposta ai rischi di mortalit&agrave; per et&agrave; (dall&rsquo;et&agrave; &ldquo;x&rdquo; in su) dell&rsquo;anno di osservazione.</p>
+
+<p><strong>Tipologia familiare: </strong>classificazione in base alla presenza o meno di almeno un nucleo familiare e per tipo di nucleo.</p>
+
+<p><strong>Vecchiaia (indice di): </strong>rapporto tra la popolazione di 65 anni e pi&ugrave; e la popolazione di et&agrave; 0-14 anni, moltiplicato per 100.</p>
+    </div>
+</div><!-- Fine area note -->
+                                </div><!-- Fine Sezione 5 riga 1 (form ricerca 5) -->
+                                
+                            </div>
+                        </section><!-- Fine sezione -->
+                        <!-- Sezione 6: Sezione note -->
+                        <section id="sezione-6">
+                            <div id="div-sezione-6">
+                                <div class="w3-row sezioni" id="s-6_r-1"><!-- Sezione 6 riga 1 -->
+                                        <!-- Area inclusa -->
+<div id="ad_area-6" class="w3-container"><!-- Inizio area note -->
+    <div class="l12 m12 s12 testonote">
+    <h3>Previsioni demografiche comunali 1° gennaio 2024-2050</h3>
+    <p>Per approfondimenti di carattere metodologico si rimanda al seguente link: <a href="https://www.istat.it/comunicato-stampa/previsioni-della-popolazione-residente-e-delle-famiglie-base-1-1-2024/">Testo integrale e nota metodologica</a></p>
+    </div>
+</div><!-- Fine area note -->
+                                </div><!-- Fine Sezione 6 riga 1 (form ricerca 6) -->
+                                
+                            </div>
+                        </section><!-- Fine sezione -->
+                    </main>
+                </div><!-- Container corpo applicazione -->
+        </div><!-- Fine container e card esterna -->
+        <!-- Finestra ERRORE -->
+        <div id="errore" class="w3-modal">
+          <div class="w3-modal-content">
+            <header class="w3-container w3-border-bottom w3-red">
+                <p>Errore<span onclick="document.getElementById('errore').style.display='none'" class="w3-button w3-display-topright">&times;</span></p>
+            </header>
+            <div id="erroretesto" class="w3-container w3-responsive w3-margin-right w3-padding-16">
+            </div>
+            <footer class="w3-padding"><div onclick="document.getElementById('errore').style.display='none'" class="w3-button w3-border">Chiudi</div></footer>
+          </div>
+        </div>
+        <!-- Fine ERRORE -->
+        <div class="overlay"></div>
+    </body>
+</html>

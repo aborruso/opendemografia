@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="it">
+    <head>
+        <!-- Include 1: font/CSS/Javascript comuni -->
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"> 
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css">
+        <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.1/themes/base/jquery-ui.css">
+        <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script type="text/javascript" src="https://code.jquery.com/ui/1.13.1/jquery-ui.min.js"></script>
+        <link rel="stylesheet" href="../css/demo-def01.css">
+        <!-- Include 1: FINE -->
+        <!-- CSS e script per l'applicazione -->
+        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.25/css/jquery.dataTables.min.css"/>
+        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/1.7.1/css/buttons.dataTables.min.css"/>
+        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/responsive/2.2.8/css/responsive.dataTables.min.css"/>
+        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/keytable/2.6.2/css/keyTable.dataTables.min.css"/>
+        <script type="text/javascript" src="https://cdn.datatables.net/1.10.25/js/jquery.dataTables.min.js"></script>
+        <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.7.1/js/dataTables.buttons.min.js"></script>
+        <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.colVis.min.js"></script>
+        <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.html5.min.js"></script>
+        <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.print.min.js"></script>
+        <script type="text/javascript" src="https://cdn.datatables.net/responsive/2.2.8/js/dataTables.responsive.min.js"></script>
+        <script type="text/javascript" src="https://cdn.datatables.net/keytable/2.6.2/js/dataTables.keyTable.min.js"></script>
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.6.0/jszip.min.js"></script>
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.66/pdfmake.min.js"></script>
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.66/vfs_fonts.js"></script>
+        <script src="./navigazione.js"></script>
+        <!-- Include 2: font/CSS/Javascript personalizzati -->
+        <link rel="stylesheet" href="../css/modulare.css"/>
+        <script src="./cambia_anno.js"></script>
+        <script src="./gest_territorio.js"></script>
+        <script src="./cerca.js"></script>
+        <!-- Include 2: FINE -->
+        <title>Popolazione residente per cittadinanza o paese di nascita</title>
+    </head>
+    <body class="app">
+        <div class="w3-container w3-card-4 full-height"><!-- Container e card esterna -->
+                <!-- Intestazione -->
+                <header id="header" class="w3-row w3-padding">
+                    <a class="skip-link" href='#main'>Vai ai contenuti</a>
+                    <nav id="headernav" class="w3-bar">
+                        <div class="w3-bar-item w3-right w3-border-left">
+                            <a href="?i=RCS&a=2025&l=en" lang="en" title="English version" class="linkhead" aria-label="Go to the English version">EN</a>
+                        </div>
+                        <div class="w3-bar-item w3-right w3-border-left w3-istat-red linkhead" aria-hidden="true">
+                            IT
+                        </div>
+                        <div class="w3-bar-item w3-right w3-border-left">
+                            <a href="https://www.istat.it/it/note-legali" class="linkhead">Note legali</a>
+                        </div>
+                        <div class="w3-bar-item w3-right w3-border-left">
+                            <a href="https://www.istat.it/it/contatti" class="linkhead">Contatti</a>
+                        </div>
+                    </nav>
+                    <div class="w3-bar w3-border-bottom" id="titoloSito">
+                        <h1 class="w3-bar-item" id="headertext"><a id="linkdemo" href="../?l=it">demo</a></h1>
+                        <a href="https://www.istat.it/" class="linkapp w3-right">
+                            <img alt="Vai al sito Istat" id="logoistat" src="../images/logoIstat.png" class="w3-hide-small w3-bar-item no-pad" aria-label="Vai al sito Istat">
+                            <img alt="Vai al sito Istat" id="logoistatsmall" src="../images/logoIstat-sm.png" class="w3-hide-medium w3-hide-large w3-bar-item w3-right no-pad" aria-label="Vai al sito Istat">
+                        </a>
+                    </div>
+                    <div id="sublogo">
+                        demografia in cifre
+                    </div>
+                </header>
+                <!-- Fine intestazione -->
+                <!-- Corpo applicazione -->
+                <div class="w3-container"><!-- Container corpo applicazione -->
+                    <header role="banner" id="bannerapp">
+                        <div class="w3-panel w3-istat-titolo"><!-- Titolo applicazione -->
+                            <div class="w3-cell w3-hide-small">
+                                <img src="../images/HomeIconaRossa.png" height="80" id="logoapp" alt="">
+                            </div>
+                            <div class="w3-cell" id="cellatitolo">
+                                <h2 class="h2app">
+                                    <span class="h2titolo">Popolazione residente per cittadinanza o paese di nascita</span><br><span class="h2stitolo">Popolazione residente al 1° gennaio per sesso, comune e singola cittadinanza o paese di nascita dal 2002</span>
+                                </h2>
+                            </div>
+                        </div><!-- Fine titolo applicazione -->
+                    </header>
+                    <nav aria-label="Menu principale">
+                    <div class="w3-row"><!-- Riga 1 (navigazione) -->
+                        <div class="w3-bar w3-light-grey"><!-- Wrapper barra di navigazione -->
+<!-- Navigazione -->
+                                <!-- Tab 0: Prima sezione-->
+                                <button id="tab-0" class="w3-bar-item w3-button btnsx w3-istat-default w3-istat-selected" title="Popolazione residente al 1° gennaio per sesso, comune e singola cittadinanza">Vista per Paese di cittadinanza</button>
+                                <!-- Tab 1: Seconda sezione-->
+                                <button id="tab-1" class="w3-bar-item w3-button btnsx w3-istat-default" title="Popolazione residente al 1° gennaio per sesso, comune e paese di nascita">Vista per Paese di nascita</button>
+                                <!-- Tab 2: Sezione download-->
+                                <button id="tab-2" class="w3-bar-item w3-button btnsx w3-istat-default" title="">Area download</button>
+                                <!-- Tab 3: Sezione descrizione-->
+                                <button id="tab-3" class="w3-bar-item w3-button btnsx w3-istat-default" title="">Descrizione</button>
+                                <!-- Tab 4: Sezione note-->
+                                <button id="tab-4" class="w3-bar-item w3-button btnsx w3-istat-default" title="">Note</button>
+<!-- Fine: Navigazione -->
+                        </div><!-- Fine wrapper barra di navigazione -->
+                    </div><!-- Fine riga 1 (navigazione) -->
+                    </nav>
+                    <main role="main" id="main">
+                        <!-- Sezione 0: Prima sezione -->
+                        <section id="sezione-0">
+                            <div id="div-sezione-0">
+                                <div class="w3-row sezioni" id="s-0_r-1"><!-- Sezione 0 riga 1 -->
+                                    <form id="form-0" action="RPCCerca.php" method="POST"><!-- Form ricerca 0 -->
+                                        <!-- Area inclusa -->
+          <!-- Combo a -->
+          <div class="w3-mobile w3-padding w3-third" title="Selezionare l'anno">
+            <label for="a1">Anno</label>
+            <select class="w3-select" name="a" id="a1">
+
+<option value="2025">2025</option>
+<option value="2024">2024</option>
+<option value="2023">2023</option>
+<option value="2022">2022</option>
+<option value="2021">2021</option>
+<option value="2020">2020</option>
+<option value="2019">2019</option>
+<option value="2018">2018</option>
+<option value="2017">2017</option>
+<option value="2016">2016</option>
+<option value="2015">2015</option>
+<option value="2014">2014</option>
+<option value="2013">2013</option>
+<option value="2012">2012</option>
+<option value="2011">2011</option>
+<option value="2010">2010</option>
+<option value="2009">2009</option>
+<option value="2008">2008</option>
+<option value="2007">2007</option>
+<option value="2006">2006</option>
+<option value="2005">2005</option>
+<option value="2004">2004</option>
+<option value="2003">2003</option>
+<option value="2002">2002</option>
+            </select>
+          </div>
+          <!-- Fine Combo a -->
+          <!-- Combo cittadinanza -->
+          <div class="w3-mobile w3-padding w3-twothird" title="Seleziona un Paese o un'area di cittadinanza">
+            <label for="cittadinanza1">Paese di cittadinanza</label>
+            <select class="w3-select" name="cittadinanza" id="cittadinanza1">
+
+<option value="9999">Tutti i Paesi</option>
+<option value="1">Europa</option>
+<option value="11">&nbsp;&nbsp;Unione Europea</option>
+<option value="100">&nbsp;&nbsp;&nbsp;&nbsp;Italia</option>
+<option value="203">&nbsp;&nbsp;&nbsp;&nbsp;Austria</option>
+<option value="206">&nbsp;&nbsp;&nbsp;&nbsp;Belgio</option>
+<option value="209">&nbsp;&nbsp;&nbsp;&nbsp;Bulgaria</option>
+<option value="212">&nbsp;&nbsp;&nbsp;&nbsp;Danimarca</option>
+<option value="214">&nbsp;&nbsp;&nbsp;&nbsp;Finlandia</option>
+<option value="215">&nbsp;&nbsp;&nbsp;&nbsp;Francia</option>
+<option value="216">&nbsp;&nbsp;&nbsp;&nbsp;Germania</option>
+<option value="220">&nbsp;&nbsp;&nbsp;&nbsp;Grecia</option>
+<option value="221">&nbsp;&nbsp;&nbsp;&nbsp;Irlanda</option>
+<option value="226">&nbsp;&nbsp;&nbsp;&nbsp;Lussemburgo</option>
+<option value="227">&nbsp;&nbsp;&nbsp;&nbsp;Malta</option>
+<option value="232">&nbsp;&nbsp;&nbsp;&nbsp;Paesi Bassi</option>
+<option value="233">&nbsp;&nbsp;&nbsp;&nbsp;Polonia</option>
+<option value="234">&nbsp;&nbsp;&nbsp;&nbsp;Portogallo</option>
+<option value="235">&nbsp;&nbsp;&nbsp;&nbsp;Romania</option>
+<option value="239">&nbsp;&nbsp;&nbsp;&nbsp;Spagna</option>
+<option value="240">&nbsp;&nbsp;&nbsp;&nbsp;Svezia</option>
+<option value="244">&nbsp;&nbsp;&nbsp;&nbsp;Ungheria</option>
+<option value="247">&nbsp;&nbsp;&nbsp;&nbsp;Estonia</option>
+<option value="248">&nbsp;&nbsp;&nbsp;&nbsp;Lettonia</option>
+<option value="249">&nbsp;&nbsp;&nbsp;&nbsp;Lituania</option>
+<option value="250">&nbsp;&nbsp;&nbsp;&nbsp;Croazia</option>
+<option value="251">&nbsp;&nbsp;&nbsp;&nbsp;Slovenia</option>
+<option value="255">&nbsp;&nbsp;&nbsp;&nbsp;Slovacchia</option>
+<option value="257">&nbsp;&nbsp;&nbsp;&nbsp;Repubblica ceca</option>
+<option value="315">&nbsp;&nbsp;&nbsp;&nbsp;Cipro</option>
+<option value="12">&nbsp;&nbsp;Europa Centro-Orientale</option>
+<option value="201">&nbsp;&nbsp;&nbsp;&nbsp;Albania</option>
+<option value="243">&nbsp;&nbsp;&nbsp;&nbsp;Ucraina</option>
+<option value="245">&nbsp;&nbsp;&nbsp;&nbsp;Federazione russa</option>
+<option value="252">&nbsp;&nbsp;&nbsp;&nbsp;Bosnia-Erzegovina</option>
+<option value="253">&nbsp;&nbsp;&nbsp;&nbsp;Macedonia del Nord</option>
+<option value="254">&nbsp;&nbsp;&nbsp;&nbsp;Moldova</option>
+<option value="256">&nbsp;&nbsp;&nbsp;&nbsp;Bielorussia</option>
+<option value="270">&nbsp;&nbsp;&nbsp;&nbsp;Montenegro</option>
+<option value="271">&nbsp;&nbsp;&nbsp;&nbsp;Serbia</option>
+<option value="272">&nbsp;&nbsp;&nbsp;&nbsp;Kosovo</option>
+<option value="351">&nbsp;&nbsp;&nbsp;&nbsp;Turchia</option>
+<option value="13">&nbsp;&nbsp;Altri paesi europei</option>
+<option value="202">&nbsp;&nbsp;&nbsp;&nbsp;Andorra</option>
+<option value="219">&nbsp;&nbsp;&nbsp;&nbsp;Regno Unito</option>
+<option value="223">&nbsp;&nbsp;&nbsp;&nbsp;Islanda</option>
+<option value="225">&nbsp;&nbsp;&nbsp;&nbsp;Liechtenstein</option>
+<option value="229">&nbsp;&nbsp;&nbsp;&nbsp;Monaco</option>
+<option value="231">&nbsp;&nbsp;&nbsp;&nbsp;Norvegia</option>
+<option value="236">&nbsp;&nbsp;&nbsp;&nbsp;San Marino</option>
+<option value="241">&nbsp;&nbsp;&nbsp;&nbsp;Svizzera</option>
+<option value="246">&nbsp;&nbsp;&nbsp;&nbsp;Stato della Città del Vaticano</option>
+<option value="2">Africa</option>
+<option value="21">&nbsp;&nbsp;Africa Settentrionale</option>
+<option value="401">&nbsp;&nbsp;&nbsp;&nbsp;Algeria</option>
+<option value="419">&nbsp;&nbsp;&nbsp;&nbsp;Egitto</option>
+<option value="431">&nbsp;&nbsp;&nbsp;&nbsp;Libia</option>
+<option value="436">&nbsp;&nbsp;&nbsp;&nbsp;Marocco</option>
+<option value="455">&nbsp;&nbsp;&nbsp;&nbsp;Sudan</option>
+<option value="460">&nbsp;&nbsp;&nbsp;&nbsp;Tunisia</option>
+<option value="467">&nbsp;&nbsp;&nbsp;&nbsp;Sud Sudan</option>
+<option value="22">&nbsp;&nbsp;Africa Occidentale</option>
+<option value="404">&nbsp;&nbsp;&nbsp;&nbsp;Costa d'Avorio</option>
+<option value="406">&nbsp;&nbsp;&nbsp;&nbsp;Benin</option>
+<option value="409">&nbsp;&nbsp;&nbsp;&nbsp;Burkina Faso</option>
+<option value="413">&nbsp;&nbsp;&nbsp;&nbsp;Capo Verde</option>
+<option value="422">&nbsp;&nbsp;&nbsp;&nbsp;Gambia</option>
+<option value="423">&nbsp;&nbsp;&nbsp;&nbsp;Ghana</option>
+<option value="425">&nbsp;&nbsp;&nbsp;&nbsp;Guinea</option>
+<option value="426">&nbsp;&nbsp;&nbsp;&nbsp;Guinea-Bissau</option>
+<option value="430">&nbsp;&nbsp;&nbsp;&nbsp;Liberia</option>
+<option value="435">&nbsp;&nbsp;&nbsp;&nbsp;Mali</option>
+<option value="437">&nbsp;&nbsp;&nbsp;&nbsp;Mauritania</option>
+<option value="442">&nbsp;&nbsp;&nbsp;&nbsp;Niger</option>
+<option value="443">&nbsp;&nbsp;&nbsp;&nbsp;Nigeria</option>
+<option value="450">&nbsp;&nbsp;&nbsp;&nbsp;Senegal</option>
+<option value="451">&nbsp;&nbsp;&nbsp;&nbsp;Sierra Leone</option>
+<option value="458">&nbsp;&nbsp;&nbsp;&nbsp;Togo</option>
+<option value="23">&nbsp;&nbsp;Africa Orientale</option>
+<option value="410">&nbsp;&nbsp;&nbsp;&nbsp;Burundi</option>
+<option value="417">&nbsp;&nbsp;&nbsp;&nbsp;Comore</option>
+<option value="420">&nbsp;&nbsp;&nbsp;&nbsp;Etiopia</option>
+<option value="424">&nbsp;&nbsp;&nbsp;&nbsp;Gibuti</option>
+<option value="428">&nbsp;&nbsp;&nbsp;&nbsp;Kenya</option>
+<option value="432">&nbsp;&nbsp;&nbsp;&nbsp;Madagascar</option>
+<option value="434">&nbsp;&nbsp;&nbsp;&nbsp;Malawi</option>
+<option value="438">&nbsp;&nbsp;&nbsp;&nbsp;Maurizio</option>
+<option value="440">&nbsp;&nbsp;&nbsp;&nbsp;Mozambico</option>
+<option value="446">&nbsp;&nbsp;&nbsp;&nbsp;Ruanda</option>
+<option value="449">&nbsp;&nbsp;&nbsp;&nbsp;Seychelles</option>
+<option value="453">&nbsp;&nbsp;&nbsp;&nbsp;Somalia</option>
+<option value="457">&nbsp;&nbsp;&nbsp;&nbsp;Tanzania</option>
+<option value="461">&nbsp;&nbsp;&nbsp;&nbsp;Uganda</option>
+<option value="464">&nbsp;&nbsp;&nbsp;&nbsp;Zambia</option>
+<option value="465">&nbsp;&nbsp;&nbsp;&nbsp;Zimbabwe</option>
+<option value="466">&nbsp;&nbsp;&nbsp;&nbsp;Eritrea</option>
+<option value="24">&nbsp;&nbsp;Africa Centro-Meridionale</option>
+<option value="402">&nbsp;&nbsp;&nbsp;&nbsp;Angola</option>
+<option value="408">&nbsp;&nbsp;&nbsp;&nbsp;Botswana</option>
+<option value="411">&nbsp;&nbsp;&nbsp;&nbsp;Camerun</option>
+<option value="414">&nbsp;&nbsp;&nbsp;&nbsp;Repubblica Centrafricana</option>
+<option value="415">&nbsp;&nbsp;&nbsp;&nbsp;Ciad</option>
+<option value="418">&nbsp;&nbsp;&nbsp;&nbsp;Congo</option>
+<option value="421">&nbsp;&nbsp;&nbsp;&nbsp;Gabon</option>
+<option value="427">&nbsp;&nbsp;&nbsp;&nbsp;Guinea Equatoriale</option>
+<option value="429">&nbsp;&nbsp;&nbsp;&nbsp;Lesotho</option>
+<option value="441">&nbsp;&nbsp;&nbsp;&nbsp;Namibia</option>
+<option value="448">&nbsp;&nbsp;&nbsp;&nbsp;Sao Tomé e Principe</option>
+<option value="454">&nbsp;&nbsp;&nbsp;&nbsp;Sudafrica</option>
+<option value="456">&nbsp;&nbsp;&nbsp;&nbsp;Eswatini</option>
+<option value="463">&nbsp;&nbsp;&nbsp;&nbsp;Repubblica Democratica del Congo</option>
+<option value="3">Asia</option>
+<option value="31">&nbsp;&nbsp;Asia Occidentale</option>
+<option value="302">&nbsp;&nbsp;&nbsp;&nbsp;Arabia Saudita</option>
+<option value="304">&nbsp;&nbsp;&nbsp;&nbsp;Bahrein</option>
+<option value="322">&nbsp;&nbsp;&nbsp;&nbsp;Emirati Arabi Uniti</option>
+<option value="324">&nbsp;&nbsp;&nbsp;&nbsp;Palestina</option>
+<option value="327">&nbsp;&nbsp;&nbsp;&nbsp;Giordania</option>
+<option value="332">&nbsp;&nbsp;&nbsp;&nbsp;Iran</option>
+<option value="333">&nbsp;&nbsp;&nbsp;&nbsp;Iraq</option>
+<option value="334">&nbsp;&nbsp;&nbsp;&nbsp;Israele</option>
+<option value="335">&nbsp;&nbsp;&nbsp;&nbsp;Kuwait</option>
+<option value="337">&nbsp;&nbsp;&nbsp;&nbsp;Libano</option>
+<option value="343">&nbsp;&nbsp;&nbsp;&nbsp;Oman</option>
+<option value="345">&nbsp;&nbsp;&nbsp;&nbsp;Qatar</option>
+<option value="348">&nbsp;&nbsp;&nbsp;&nbsp;Siria</option>
+<option value="354">&nbsp;&nbsp;&nbsp;&nbsp;Yemen</option>
+<option value="358">&nbsp;&nbsp;&nbsp;&nbsp;Armenia</option>
+<option value="359">&nbsp;&nbsp;&nbsp;&nbsp;Azerbaigian</option>
+<option value="360">&nbsp;&nbsp;&nbsp;&nbsp;Georgia</option>
+<option value="32">&nbsp;&nbsp;Asia Centro-Meridionale</option>
+<option value="301">&nbsp;&nbsp;&nbsp;&nbsp;Afghanistan</option>
+<option value="305">&nbsp;&nbsp;&nbsp;&nbsp;Bangladesh</option>
+<option value="306">&nbsp;&nbsp;&nbsp;&nbsp;Bhutan</option>
+<option value="311">&nbsp;&nbsp;&nbsp;&nbsp;Sri Lanka</option>
+<option value="330">&nbsp;&nbsp;&nbsp;&nbsp;India</option>
+<option value="339">&nbsp;&nbsp;&nbsp;&nbsp;Maldive</option>
+<option value="342">&nbsp;&nbsp;&nbsp;&nbsp;Nepal</option>
+<option value="344">&nbsp;&nbsp;&nbsp;&nbsp;Pakistan</option>
+<option value="356">&nbsp;&nbsp;&nbsp;&nbsp;Kazakhstan</option>
+<option value="357">&nbsp;&nbsp;&nbsp;&nbsp;Uzbekistan</option>
+<option value="361">&nbsp;&nbsp;&nbsp;&nbsp;Kirghizistan</option>
+<option value="362">&nbsp;&nbsp;&nbsp;&nbsp;Tagikistan</option>
+<option value="364">&nbsp;&nbsp;&nbsp;&nbsp;Turkmenistan</option>
+<option value="33">&nbsp;&nbsp;Asia Orientale</option>
+<option value="307">&nbsp;&nbsp;&nbsp;&nbsp;Myanmar/Birmania</option>
+<option value="309">&nbsp;&nbsp;&nbsp;&nbsp;Brunei Darussalam</option>
+<option value="310">&nbsp;&nbsp;&nbsp;&nbsp;Cambogia</option>
+<option value="314">&nbsp;&nbsp;&nbsp;&nbsp;Cina</option>
+<option value="319">&nbsp;&nbsp;&nbsp;&nbsp;Corea del Nord</option>
+<option value="320">&nbsp;&nbsp;&nbsp;&nbsp;Corea del Sud</option>
+<option value="323">&nbsp;&nbsp;&nbsp;&nbsp;Filippine</option>
+<option value="326">&nbsp;&nbsp;&nbsp;&nbsp;Giappone</option>
+<option value="331">&nbsp;&nbsp;&nbsp;&nbsp;Indonesia</option>
+<option value="336">&nbsp;&nbsp;&nbsp;&nbsp;Laos</option>
+<option value="338">&nbsp;&nbsp;&nbsp;&nbsp;Timor Leste</option>
+<option value="340">&nbsp;&nbsp;&nbsp;&nbsp;Malaysia</option>
+<option value="341">&nbsp;&nbsp;&nbsp;&nbsp;Mongolia</option>
+<option value="346">&nbsp;&nbsp;&nbsp;&nbsp;Singapore</option>
+<option value="349">&nbsp;&nbsp;&nbsp;&nbsp;Thailandia</option>
+<option value="353">&nbsp;&nbsp;&nbsp;&nbsp;Vietnam</option>
+<option value="363">&nbsp;&nbsp;&nbsp;&nbsp;Taiwan</option>
+<option value="4">America</option>
+<option value="41">&nbsp;&nbsp;America Settentrionale</option>
+<option value="509">&nbsp;&nbsp;&nbsp;&nbsp;Canada</option>
+<option value="536">&nbsp;&nbsp;&nbsp;&nbsp;Stati Uniti d'America</option>
+<option value="42">&nbsp;&nbsp;America Centro-Meridionale</option>
+<option value="503">&nbsp;&nbsp;&nbsp;&nbsp;Antigua e Barbuda</option>
+<option value="505">&nbsp;&nbsp;&nbsp;&nbsp;Bahamas</option>
+<option value="506">&nbsp;&nbsp;&nbsp;&nbsp;Barbados</option>
+<option value="507">&nbsp;&nbsp;&nbsp;&nbsp;Belize</option>
+<option value="513">&nbsp;&nbsp;&nbsp;&nbsp;Costa Rica</option>
+<option value="514">&nbsp;&nbsp;&nbsp;&nbsp;Cuba</option>
+<option value="515">&nbsp;&nbsp;&nbsp;&nbsp;Dominica</option>
+<option value="516">&nbsp;&nbsp;&nbsp;&nbsp;Repubblica Dominicana</option>
+<option value="517">&nbsp;&nbsp;&nbsp;&nbsp;El Salvador</option>
+<option value="518">&nbsp;&nbsp;&nbsp;&nbsp;Giamaica</option>
+<option value="519">&nbsp;&nbsp;&nbsp;&nbsp;Grenada</option>
+<option value="523">&nbsp;&nbsp;&nbsp;&nbsp;Guatemala</option>
+<option value="524">&nbsp;&nbsp;&nbsp;&nbsp;Haiti</option>
+<option value="525">&nbsp;&nbsp;&nbsp;&nbsp;Honduras</option>
+<option value="527">&nbsp;&nbsp;&nbsp;&nbsp;Messico</option>
+<option value="529">&nbsp;&nbsp;&nbsp;&nbsp;Nicaragua</option>
+<option value="530">&nbsp;&nbsp;&nbsp;&nbsp;Panama</option>
+<option value="532">&nbsp;&nbsp;&nbsp;&nbsp;Santa Lucia</option>
+<option value="533">&nbsp;&nbsp;&nbsp;&nbsp;Saint Vincent e Grenadine</option>
+<option value="534">&nbsp;&nbsp;&nbsp;&nbsp;Saint Kitts e Nevis</option>
+<option value="602">&nbsp;&nbsp;&nbsp;&nbsp;Argentina</option>
+<option value="604">&nbsp;&nbsp;&nbsp;&nbsp;Bolivia</option>
+<option value="605">&nbsp;&nbsp;&nbsp;&nbsp;Brasile</option>
+<option value="606">&nbsp;&nbsp;&nbsp;&nbsp;Cile</option>
+<option value="608">&nbsp;&nbsp;&nbsp;&nbsp;Colombia</option>
+<option value="609">&nbsp;&nbsp;&nbsp;&nbsp;Ecuador</option>
+<option value="612">&nbsp;&nbsp;&nbsp;&nbsp;Guyana</option>
+<option value="614">&nbsp;&nbsp;&nbsp;&nbsp;Paraguay</option>
+<option value="615">&nbsp;&nbsp;&nbsp;&nbsp;Perù</option>
+<option value="616">&nbsp;&nbsp;&nbsp;&nbsp;Suriname</option>
+<option value="617">&nbsp;&nbsp;&nbsp;&nbsp;Trinidad e Tobago</option>
+<option value="618">&nbsp;&nbsp;&nbsp;&nbsp;Uruguay</option>
+<option value="619">&nbsp;&nbsp;&nbsp;&nbsp;Venezuela</option>
+<option value="966">&nbsp;&nbsp;&nbsp;&nbsp;Curaçao</option>
+<option value="5">Oceania</option>
+<option value="50">&nbsp;&nbsp;Oceania</option>
+<option value="701">&nbsp;&nbsp;&nbsp;&nbsp;Australia</option>
+<option value="703">&nbsp;&nbsp;&nbsp;&nbsp;Figi</option>
+<option value="708">&nbsp;&nbsp;&nbsp;&nbsp;Kiribati</option>
+<option value="712">&nbsp;&nbsp;&nbsp;&nbsp;Isole Marshall</option>
+<option value="713">&nbsp;&nbsp;&nbsp;&nbsp;Stati Federati di Micronesia</option>
+<option value="715">&nbsp;&nbsp;&nbsp;&nbsp;Nauru</option>
+<option value="719">&nbsp;&nbsp;&nbsp;&nbsp;Nuova Zelanda</option>
+<option value="720">&nbsp;&nbsp;&nbsp;&nbsp;Palau</option>
+<option value="721">&nbsp;&nbsp;&nbsp;&nbsp;Papua Nuova Guinea</option>
+<option value="725">&nbsp;&nbsp;&nbsp;&nbsp;Isole Salomone</option>
+<option value="727">&nbsp;&nbsp;&nbsp;&nbsp;Samoa</option>
+<option value="730">&nbsp;&nbsp;&nbsp;&nbsp;Tonga</option>
+<option value="731">&nbsp;&nbsp;&nbsp;&nbsp;Tuvalu</option>
+<option value="732">&nbsp;&nbsp;&nbsp;&nbsp;Vanuatu</option>
+<option value="995">Altri Paesi</option>
+<option value="999">Apolide</option>
+            </select>
+          </div>
+          <!-- Fine Combo cittadinanza -->
+<!-- Rip/Reg/Pro/Com -->
+                                <div class="w3-quarter w3-mobile w3-padding"><!-- Ripartizione -->
+                                    <label for="ripartizione-0">Ripartizione</label>
+                                    <select class="w3-select" name="ripartizione" id="ripartizione-0" required>
+<option value="IT" selected>Italia</option>
+<option value="1">Nord-ovest</option>
+<option value="2">Nord-est</option>
+<option value="3">Centro</option>
+<option value="4">Sud</option>
+<option value="5">Isole</option>
+                                    </select>
+                                </div>
+                                <div class="w3-quarter w3-mobile w3-padding"><!-- Regione -->
+                                    <label for="regione-0">Regione</label>
+                                    <select class="w3-select" name="regione" id="regione-0">
+<option selected>-</option>
+                                    </select>
+                                </div>
+                                <div class="w3-quarter w3-mobile w3-padding"><!-- Provincia -->
+                                    <label for="provincia-0">Provincia</label>
+                                    <select class="w3-select" name="provincia" id="provincia-0">
+<option selected>-</option>
+                                    </select>
+                                </div>
+                                <div class="w3-quarter w3-mobile w3-padding"><!-- Comune -->
+                                    <label for="comune-0">Comune</label>
+                                    <select class="w3-select" name="comune" id="comune-0">
+<option selected>-</option>
+                                    </select>
+                                </div>
+<!-- Fine: Rip/Reg/Pro/Com -->
+                                        <!-- Include bottoni -->
+                                        <div class="w3-col w3-padding"><!-- Pulsanti -->
+                                            <input type="submit" id="btnricerca-0" class="w3-btn w3-istat-buttonsearch" name="btnricerca-0" value="Cerca">
+                                            <input type="reset" id="reset-0" class="w3-btn w3-light-gray" name="reset-0" value="Pulisci dati di ricerca">
+                                        </div>
+                                        <!-- Campi nascosti -->
+                                        <input type="hidden" name="hid-i" id="hid-i-0" value="RCS">
+                                        <input type="hidden" name="hid-a" id="hid-a-0" value="2025">
+                                        <input type="hidden" name="hid-l" id="hid-l-0" value="it">
+                                        <input type="hidden" name="hid-cat" id="hid-cat-0" value="RCS">
+                                        <input type="hidden" name="hid-dati" id="hid-dati-0" value="dati-form-0">
+                                        <input type="hidden" name="hid-tavola" id="hid-tavola-0" value="tavola-form-0">
+                                        <!-- Fine: Campi nascosti -->
+                                    </form>
+                                </div><!-- Fine Sezione 0 riga 1 (form ricerca 0) -->
+                                <div class="w3-row"  id="s-0_r-2"><!-- Sezione 0 riga 2 (risultati) -->
+                                    <div id="dati-form-0" class="w3-responsive w3-small w3-margin-top w3-margin-bottom"><!-- Tavola 0 -->
+
+                                        <table id="tavola-form-0" style="width: auto; float: left;">
+
+                                        </table>                                        <div class="notatavola" id="dati-form-0-nota">
+                                        </div>
+                                    </div><!-- Fine tavola 0 -->
+                                </div><!-- Fine Sezione 0 riga 2 (risultati) -->
+                                
+                            </div>
+                        </section><!-- Fine sezione -->
+                        <!-- Sezione 1: Seconda sezione -->
+                        <section id="sezione-1">
+                            <div id="div-sezione-1">
+                                <div class="w3-row sezioni" id="s-1_r-1"><!-- Sezione 1 riga 1 -->
+                                    <form id="form-1" action="RPCCerca.php" method="POST"><!-- Form ricerca 1 -->
+                                        <!-- Area inclusa -->
+          <!-- Combo a -->
+          <div class="w3-mobile w3-padding w3-third" title="Selezionare l'anno">
+            <label for="a1">Anno</label>
+            <select class="w3-select" name="a" id="a1">
+
+<option value="2025">2025</option>
+<option value="2024">2024</option>
+<option value="2023">2023</option>
+<option value="2022">2022</option>
+<option value="2021">2021</option>
+<option value="2020">2020</option>
+<option value="2019">2019</option>
+<option value="2018">2018</option>
+<option value="2017">2017</option>
+<option value="2016">2016</option>
+<option value="2015">2015</option>
+<option value="2014">2014</option>
+<option value="2013">2013</option>
+<option value="2012">2012</option>
+<option value="2011">2011</option>
+<option value="2010">2010</option>
+<option value="2009">2009</option>
+<option value="2008">2008</option>
+<option value="2007">2007</option>
+<option value="2006">2006</option>
+<option value="2005">2005</option>
+<option value="2004">2004</option>
+<option value="2003">2003</option>
+<option value="2002">2002</option>
+            </select>
+          </div>
+          <!-- Fine Combo a -->
+          <!-- Combo nascita -->
+          <div class="w3-mobile w3-padding w3-twothird" title="Seleziona un Paese o un'area di nascita">
+            <label for="nascita2">Paese di nascita</label>
+            <select class="w3-select" name="nascita" id="nascita2">
+
+<option value="9999">Tutti i Paesi</option>
+<option value="1">Europa</option>
+<option value="11">&nbsp;&nbsp;Unione Europea</option>
+<option value="100">&nbsp;&nbsp;&nbsp;&nbsp;Italia</option>
+<option value="203">&nbsp;&nbsp;&nbsp;&nbsp;Austria</option>
+<option value="206">&nbsp;&nbsp;&nbsp;&nbsp;Belgio</option>
+<option value="209">&nbsp;&nbsp;&nbsp;&nbsp;Bulgaria</option>
+<option value="212">&nbsp;&nbsp;&nbsp;&nbsp;Danimarca</option>
+<option value="214">&nbsp;&nbsp;&nbsp;&nbsp;Finlandia</option>
+<option value="215">&nbsp;&nbsp;&nbsp;&nbsp;Francia</option>
+<option value="216">&nbsp;&nbsp;&nbsp;&nbsp;Germania</option>
+<option value="220">&nbsp;&nbsp;&nbsp;&nbsp;Grecia</option>
+<option value="221">&nbsp;&nbsp;&nbsp;&nbsp;Irlanda</option>
+<option value="226">&nbsp;&nbsp;&nbsp;&nbsp;Lussemburgo</option>
+<option value="227">&nbsp;&nbsp;&nbsp;&nbsp;Malta</option>
+<option value="232">&nbsp;&nbsp;&nbsp;&nbsp;Paesi Bassi</option>
+<option value="233">&nbsp;&nbsp;&nbsp;&nbsp;Polonia</option>
+<option value="234">&nbsp;&nbsp;&nbsp;&nbsp;Portogallo</option>
+<option value="235">&nbsp;&nbsp;&nbsp;&nbsp;Romania</option>
+<option value="239">&nbsp;&nbsp;&nbsp;&nbsp;Spagna</option>
+<option value="240">&nbsp;&nbsp;&nbsp;&nbsp;Svezia</option>
+<option value="244">&nbsp;&nbsp;&nbsp;&nbsp;Ungheria</option>
+<option value="247">&nbsp;&nbsp;&nbsp;&nbsp;Estonia</option>
+<option value="248">&nbsp;&nbsp;&nbsp;&nbsp;Lettonia</option>
+<option value="249">&nbsp;&nbsp;&nbsp;&nbsp;Lituania</option>
+<option value="250">&nbsp;&nbsp;&nbsp;&nbsp;Croazia</option>
+<option value="251">&nbsp;&nbsp;&nbsp;&nbsp;Slovenia</option>
+<option value="255">&nbsp;&nbsp;&nbsp;&nbsp;Slovacchia</option>
+<option value="257">&nbsp;&nbsp;&nbsp;&nbsp;Repubblica ceca</option>
+<option value="315">&nbsp;&nbsp;&nbsp;&nbsp;Cipro</option>
+<option value="12">&nbsp;&nbsp;Europa Centro-Orientale</option>
+<option value="201">&nbsp;&nbsp;&nbsp;&nbsp;Albania</option>
+<option value="243">&nbsp;&nbsp;&nbsp;&nbsp;Ucraina</option>
+<option value="245">&nbsp;&nbsp;&nbsp;&nbsp;Federazione russa</option>
+<option value="252">&nbsp;&nbsp;&nbsp;&nbsp;Bosnia-Erzegovina</option>
+<option value="253">&nbsp;&nbsp;&nbsp;&nbsp;Macedonia del Nord</option>
+<option value="254">&nbsp;&nbsp;&nbsp;&nbsp;Moldova</option>
+<option value="256">&nbsp;&nbsp;&nbsp;&nbsp;Bielorussia</option>
+<option value="270">&nbsp;&nbsp;&nbsp;&nbsp;Montenegro</option>
+<option value="271">&nbsp;&nbsp;&nbsp;&nbsp;Serbia</option>
+<option value="272">&nbsp;&nbsp;&nbsp;&nbsp;Kosovo</option>
+<option value="351">&nbsp;&nbsp;&nbsp;&nbsp;Turchia</option>
+<option value="13">&nbsp;&nbsp;Altri paesi europei</option>
+<option value="202">&nbsp;&nbsp;&nbsp;&nbsp;Andorra</option>
+<option value="219">&nbsp;&nbsp;&nbsp;&nbsp;Regno Unito</option>
+<option value="223">&nbsp;&nbsp;&nbsp;&nbsp;Islanda</option>
+<option value="225">&nbsp;&nbsp;&nbsp;&nbsp;Liechtenstein</option>
+<option value="229">&nbsp;&nbsp;&nbsp;&nbsp;Monaco</option>
+<option value="231">&nbsp;&nbsp;&nbsp;&nbsp;Norvegia</option>
+<option value="236">&nbsp;&nbsp;&nbsp;&nbsp;San Marino</option>
+<option value="241">&nbsp;&nbsp;&nbsp;&nbsp;Svizzera</option>
+<option value="246">&nbsp;&nbsp;&nbsp;&nbsp;Stato della Città del Vaticano</option>
+<option value="2">Africa</option>
+<option value="21">&nbsp;&nbsp;Africa Settentrionale</option>
+<option value="401">&nbsp;&nbsp;&nbsp;&nbsp;Algeria</option>
+<option value="419">&nbsp;&nbsp;&nbsp;&nbsp;Egitto</option>
+<option value="431">&nbsp;&nbsp;&nbsp;&nbsp;Libia</option>
+<option value="436">&nbsp;&nbsp;&nbsp;&nbsp;Marocco</option>
+<option value="455">&nbsp;&nbsp;&nbsp;&nbsp;Sudan</option>
+<option value="460">&nbsp;&nbsp;&nbsp;&nbsp;Tunisia</option>
+<option value="467">&nbsp;&nbsp;&nbsp;&nbsp;Sud Sudan</option>
+<option value="22">&nbsp;&nbsp;Africa Occidentale</option>
+<option value="404">&nbsp;&nbsp;&nbsp;&nbsp;Costa d'Avorio</option>
+<option value="406">&nbsp;&nbsp;&nbsp;&nbsp;Benin</option>
+<option value="409">&nbsp;&nbsp;&nbsp;&nbsp;Burkina Faso</option>
+<option value="413">&nbsp;&nbsp;&nbsp;&nbsp;Capo Verde</option>
+<option value="422">&nbsp;&nbsp;&nbsp;&nbsp;Gambia</option>
+<option value="423">&nbsp;&nbsp;&nbsp;&nbsp;Ghana</option>
+<option value="425">&nbsp;&nbsp;&nbsp;&nbsp;Guinea</option>
+<option value="426">&nbsp;&nbsp;&nbsp;&nbsp;Guinea-Bissau</option>
+<option value="430">&nbsp;&nbsp;&nbsp;&nbsp;Liberia</option>
+<option value="435">&nbsp;&nbsp;&nbsp;&nbsp;Mali</option>
+<option value="437">&nbsp;&nbsp;&nbsp;&nbsp;Mauritania</option>
+<option value="442">&nbsp;&nbsp;&nbsp;&nbsp;Niger</option>
+<option value="443">&nbsp;&nbsp;&nbsp;&nbsp;Nigeria</option>
+<option value="450">&nbsp;&nbsp;&nbsp;&nbsp;Senegal</option>
+<option value="451">&nbsp;&nbsp;&nbsp;&nbsp;Sierra Leone</option>
+<option value="458">&nbsp;&nbsp;&nbsp;&nbsp;Togo</option>
+<option value="23">&nbsp;&nbsp;Africa Orientale</option>
+<option value="410">&nbsp;&nbsp;&nbsp;&nbsp;Burundi</option>
+<option value="417">&nbsp;&nbsp;&nbsp;&nbsp;Comore</option>
+<option value="420">&nbsp;&nbsp;&nbsp;&nbsp;Etiopia</option>
+<option value="424">&nbsp;&nbsp;&nbsp;&nbsp;Gibuti</option>
+<option value="428">&nbsp;&nbsp;&nbsp;&nbsp;Kenya</option>
+<option value="432">&nbsp;&nbsp;&nbsp;&nbsp;Madagascar</option>
+<option value="434">&nbsp;&nbsp;&nbsp;&nbsp;Malawi</option>
+<option value="438">&nbsp;&nbsp;&nbsp;&nbsp;Maurizio</option>
+<option value="440">&nbsp;&nbsp;&nbsp;&nbsp;Mozambico</option>
+<option value="446">&nbsp;&nbsp;&nbsp;&nbsp;Ruanda</option>
+<option value="449">&nbsp;&nbsp;&nbsp;&nbsp;Seychelles</option>
+<option value="453">&nbsp;&nbsp;&nbsp;&nbsp;Somalia</option>
+<option value="457">&nbsp;&nbsp;&nbsp;&nbsp;Tanzania</option>
+<option value="461">&nbsp;&nbsp;&nbsp;&nbsp;Uganda</option>
+<option value="464">&nbsp;&nbsp;&nbsp;&nbsp;Zambia</option>
+<option value="465">&nbsp;&nbsp;&nbsp;&nbsp;Zimbabwe</option>
+<option value="466">&nbsp;&nbsp;&nbsp;&nbsp;Eritrea</option>
+<option value="24">&nbsp;&nbsp;Africa Centro-Meridionale</option>
+<option value="402">&nbsp;&nbsp;&nbsp;&nbsp;Angola</option>
+<option value="408">&nbsp;&nbsp;&nbsp;&nbsp;Botswana</option>
+<option value="411">&nbsp;&nbsp;&nbsp;&nbsp;Camerun</option>
+<option value="414">&nbsp;&nbsp;&nbsp;&nbsp;Repubblica Centrafricana</option>
+<option value="415">&nbsp;&nbsp;&nbsp;&nbsp;Ciad</option>
+<option value="418">&nbsp;&nbsp;&nbsp;&nbsp;Congo</option>
+<option value="421">&nbsp;&nbsp;&nbsp;&nbsp;Gabon</option>
+<option value="427">&nbsp;&nbsp;&nbsp;&nbsp;Guinea Equatoriale</option>
+<option value="429">&nbsp;&nbsp;&nbsp;&nbsp;Lesotho</option>
+<option value="441">&nbsp;&nbsp;&nbsp;&nbsp;Namibia</option>
+<option value="448">&nbsp;&nbsp;&nbsp;&nbsp;Sao Tomé e Principe</option>
+<option value="454">&nbsp;&nbsp;&nbsp;&nbsp;Sudafrica</option>
+<option value="456">&nbsp;&nbsp;&nbsp;&nbsp;Eswatini</option>
+<option value="463">&nbsp;&nbsp;&nbsp;&nbsp;Repubblica Democratica del Congo</option>
+<option value="3">Asia</option>
+<option value="31">&nbsp;&nbsp;Asia Occidentale</option>
+<option value="302">&nbsp;&nbsp;&nbsp;&nbsp;Arabia Saudita</option>
+<option value="304">&nbsp;&nbsp;&nbsp;&nbsp;Bahrein</option>
+<option value="322">&nbsp;&nbsp;&nbsp;&nbsp;Emirati Arabi Uniti</option>
+<option value="324">&nbsp;&nbsp;&nbsp;&nbsp;Palestina</option>
+<option value="327">&nbsp;&nbsp;&nbsp;&nbsp;Giordania</option>
+<option value="332">&nbsp;&nbsp;&nbsp;&nbsp;Iran</option>
+<option value="333">&nbsp;&nbsp;&nbsp;&nbsp;Iraq</option>
+<option value="334">&nbsp;&nbsp;&nbsp;&nbsp;Israele</option>
+<option value="335">&nbsp;&nbsp;&nbsp;&nbsp;Kuwait</option>
+<option value="337">&nbsp;&nbsp;&nbsp;&nbsp;Libano</option>
+<option value="343">&nbsp;&nbsp;&nbsp;&nbsp;Oman</option>
+<option value="345">&nbsp;&nbsp;&nbsp;&nbsp;Qatar</option>
+<option value="348">&nbsp;&nbsp;&nbsp;&nbsp;Siria</option>
+<option value="354">&nbsp;&nbsp;&nbsp;&nbsp;Yemen</option>
+<option value="358">&nbsp;&nbsp;&nbsp;&nbsp;Armenia</option>
+<option value="359">&nbsp;&nbsp;&nbsp;&nbsp;Azerbaigian</option>
+<option value="360">&nbsp;&nbsp;&nbsp;&nbsp;Georgia</option>
+<option value="32">&nbsp;&nbsp;Asia Centro-Meridionale</option>
+<option value="301">&nbsp;&nbsp;&nbsp;&nbsp;Afghanistan</option>
+<option value="305">&nbsp;&nbsp;&nbsp;&nbsp;Bangladesh</option>
+<option value="306">&nbsp;&nbsp;&nbsp;&nbsp;Bhutan</option>
+<option value="311">&nbsp;&nbsp;&nbsp;&nbsp;Sri Lanka</option>
+<option value="330">&nbsp;&nbsp;&nbsp;&nbsp;India</option>
+<option value="339">&nbsp;&nbsp;&nbsp;&nbsp;Maldive</option>
+<option value="342">&nbsp;&nbsp;&nbsp;&nbsp;Nepal</option>
+<option value="344">&nbsp;&nbsp;&nbsp;&nbsp;Pakistan</option>
+<option value="356">&nbsp;&nbsp;&nbsp;&nbsp;Kazakhstan</option>
+<option value="357">&nbsp;&nbsp;&nbsp;&nbsp;Uzbekistan</option>
+<option value="361">&nbsp;&nbsp;&nbsp;&nbsp;Kirghizistan</option>
+<option value="362">&nbsp;&nbsp;&nbsp;&nbsp;Tagikistan</option>
+<option value="364">&nbsp;&nbsp;&nbsp;&nbsp;Turkmenistan</option>
+<option value="33">&nbsp;&nbsp;Asia Orientale</option>
+<option value="307">&nbsp;&nbsp;&nbsp;&nbsp;Myanmar/Birmania</option>
+<option value="309">&nbsp;&nbsp;&nbsp;&nbsp;Brunei Darussalam</option>
+<option value="310">&nbsp;&nbsp;&nbsp;&nbsp;Cambogia</option>
+<option value="314">&nbsp;&nbsp;&nbsp;&nbsp;Cina</option>
+<option value="319">&nbsp;&nbsp;&nbsp;&nbsp;Corea del Nord</option>
+<option value="320">&nbsp;&nbsp;&nbsp;&nbsp;Corea del Sud</option>
+<option value="323">&nbsp;&nbsp;&nbsp;&nbsp;Filippine</option>
+<option value="326">&nbsp;&nbsp;&nbsp;&nbsp;Giappone</option>
+<option value="331">&nbsp;&nbsp;&nbsp;&nbsp;Indonesia</option>
+<option value="336">&nbsp;&nbsp;&nbsp;&nbsp;Laos</option>
+<option value="338">&nbsp;&nbsp;&nbsp;&nbsp;Timor Leste</option>
+<option value="340">&nbsp;&nbsp;&nbsp;&nbsp;Malaysia</option>
+<option value="341">&nbsp;&nbsp;&nbsp;&nbsp;Mongolia</option>
+<option value="346">&nbsp;&nbsp;&nbsp;&nbsp;Singapore</option>
+<option value="349">&nbsp;&nbsp;&nbsp;&nbsp;Thailandia</option>
+<option value="353">&nbsp;&nbsp;&nbsp;&nbsp;Vietnam</option>
+<option value="363">&nbsp;&nbsp;&nbsp;&nbsp;Taiwan</option>
+<option value="4">America</option>
+<option value="41">&nbsp;&nbsp;America Settentrionale</option>
+<option value="509">&nbsp;&nbsp;&nbsp;&nbsp;Canada</option>
+<option value="536">&nbsp;&nbsp;&nbsp;&nbsp;Stati Uniti d'America</option>
+<option value="42">&nbsp;&nbsp;America Centro-Meridionale</option>
+<option value="503">&nbsp;&nbsp;&nbsp;&nbsp;Antigua e Barbuda</option>
+<option value="505">&nbsp;&nbsp;&nbsp;&nbsp;Bahamas</option>
+<option value="506">&nbsp;&nbsp;&nbsp;&nbsp;Barbados</option>
+<option value="507">&nbsp;&nbsp;&nbsp;&nbsp;Belize</option>
+<option value="513">&nbsp;&nbsp;&nbsp;&nbsp;Costa Rica</option>
+<option value="514">&nbsp;&nbsp;&nbsp;&nbsp;Cuba</option>
+<option value="515">&nbsp;&nbsp;&nbsp;&nbsp;Dominica</option>
+<option value="516">&nbsp;&nbsp;&nbsp;&nbsp;Repubblica Dominicana</option>
+<option value="517">&nbsp;&nbsp;&nbsp;&nbsp;El Salvador</option>
+<option value="518">&nbsp;&nbsp;&nbsp;&nbsp;Giamaica</option>
+<option value="519">&nbsp;&nbsp;&nbsp;&nbsp;Grenada</option>
+<option value="523">&nbsp;&nbsp;&nbsp;&nbsp;Guatemala</option>
+<option value="524">&nbsp;&nbsp;&nbsp;&nbsp;Haiti</option>
+<option value="525">&nbsp;&nbsp;&nbsp;&nbsp;Honduras</option>
+<option value="527">&nbsp;&nbsp;&nbsp;&nbsp;Messico</option>
+<option value="529">&nbsp;&nbsp;&nbsp;&nbsp;Nicaragua</option>
+<option value="530">&nbsp;&nbsp;&nbsp;&nbsp;Panama</option>
+<option value="532">&nbsp;&nbsp;&nbsp;&nbsp;Santa Lucia</option>
+<option value="533">&nbsp;&nbsp;&nbsp;&nbsp;Saint Vincent e Grenadine</option>
+<option value="534">&nbsp;&nbsp;&nbsp;&nbsp;Saint Kitts e Nevis</option>
+<option value="602">&nbsp;&nbsp;&nbsp;&nbsp;Argentina</option>
+<option value="604">&nbsp;&nbsp;&nbsp;&nbsp;Bolivia</option>
+<option value="605">&nbsp;&nbsp;&nbsp;&nbsp;Brasile</option>
+<option value="606">&nbsp;&nbsp;&nbsp;&nbsp;Cile</option>
+<option value="608">&nbsp;&nbsp;&nbsp;&nbsp;Colombia</option>
+<option value="609">&nbsp;&nbsp;&nbsp;&nbsp;Ecuador</option>
+<option value="612">&nbsp;&nbsp;&nbsp;&nbsp;Guyana</option>
+<option value="614">&nbsp;&nbsp;&nbsp;&nbsp;Paraguay</option>
+<option value="615">&nbsp;&nbsp;&nbsp;&nbsp;Perù</option>
+<option value="616">&nbsp;&nbsp;&nbsp;&nbsp;Suriname</option>
+<option value="617">&nbsp;&nbsp;&nbsp;&nbsp;Trinidad e Tobago</option>
+<option value="618">&nbsp;&nbsp;&nbsp;&nbsp;Uruguay</option>
+<option value="619">&nbsp;&nbsp;&nbsp;&nbsp;Venezuela</option>
+<option value="966">&nbsp;&nbsp;&nbsp;&nbsp;Curaçao</option>
+<option value="5">Oceania</option>
+<option value="50">&nbsp;&nbsp;Oceania</option>
+<option value="701">&nbsp;&nbsp;&nbsp;&nbsp;Australia</option>
+<option value="703">&nbsp;&nbsp;&nbsp;&nbsp;Figi</option>
+<option value="708">&nbsp;&nbsp;&nbsp;&nbsp;Kiribati</option>
+<option value="712">&nbsp;&nbsp;&nbsp;&nbsp;Isole Marshall</option>
+<option value="713">&nbsp;&nbsp;&nbsp;&nbsp;Stati Federati di Micronesia</option>
+<option value="715">&nbsp;&nbsp;&nbsp;&nbsp;Nauru</option>
+<option value="719">&nbsp;&nbsp;&nbsp;&nbsp;Nuova Zelanda</option>
+<option value="720">&nbsp;&nbsp;&nbsp;&nbsp;Palau</option>
+<option value="721">&nbsp;&nbsp;&nbsp;&nbsp;Papua Nuova Guinea</option>
+<option value="725">&nbsp;&nbsp;&nbsp;&nbsp;Isole Salomone</option>
+<option value="727">&nbsp;&nbsp;&nbsp;&nbsp;Samoa</option>
+<option value="730">&nbsp;&nbsp;&nbsp;&nbsp;Tonga</option>
+<option value="731">&nbsp;&nbsp;&nbsp;&nbsp;Tuvalu</option>
+<option value="732">&nbsp;&nbsp;&nbsp;&nbsp;Vanuatu</option>
+<option value="995">Altri Paesi</option>
+            </select>
+          </div>
+          <!-- Fine Combo nascita -->
+<!-- Rip/Reg/Pro/Com -->
+                                <div class="w3-quarter w3-mobile w3-padding"><!-- Ripartizione -->
+                                    <label for="ripartizione-1">Ripartizione</label>
+                                    <select class="w3-select" name="ripartizione" id="ripartizione-1" required>
+<option value="IT" selected>Italia</option>
+<option value="1">Nord-ovest</option>
+<option value="2">Nord-est</option>
+<option value="3">Centro</option>
+<option value="4">Sud</option>
+<option value="5">Isole</option>
+                                    </select>
+                                </div>
+                                <div class="w3-quarter w3-mobile w3-padding"><!-- Regione -->
+                                    <label for="regione-1">Regione</label>
+                                    <select class="w3-select" name="regione" id="regione-1">
+<option selected>-</option>
+                                    </select>
+                                </div>
+                                <div class="w3-quarter w3-mobile w3-padding"><!-- Provincia -->
+                                    <label for="provincia-1">Provincia</label>
+                                    <select class="w3-select" name="provincia" id="provincia-1">
+<option selected>-</option>
+                                    </select>
+                                </div>
+                                <div class="w3-quarter w3-mobile w3-padding"><!-- Comune -->
+                                    <label for="comune-1">Comune</label>
+                                    <select class="w3-select" name="comune" id="comune-1">
+<option selected>-</option>
+                                    </select>
+                                </div>
+<!-- Fine: Rip/Reg/Pro/Com -->
+                                        <!-- Include bottoni -->
+                                        <div class="w3-col w3-padding"><!-- Pulsanti -->
+                                            <input type="submit" id="btnricerca-1" class="w3-btn w3-istat-buttonsearch" name="btnricerca-1" value="Cerca">
+                                            <input type="reset" id="reset-1" class="w3-btn w3-light-gray" name="reset-1" value="Pulisci dati di ricerca">
+                                        </div>
+                                        <!-- Campi nascosti -->
+                                        <input type="hidden" name="hid-i" id="hid-i-1" value="RCS">
+                                        <input type="hidden" name="hid-a" id="hid-a-1" value="2025">
+                                        <input type="hidden" name="hid-l" id="hid-l-1" value="it">
+                                        <input type="hidden" name="hid-cat" id="hid-cat-1" value="RCS">
+                                        <input type="hidden" name="hid-dati" id="hid-dati-1" value="dati-form-1">
+                                        <input type="hidden" name="hid-tavola" id="hid-tavola-1" value="tavola-form-1">
+                                        <!-- Fine: Campi nascosti -->
+                                    </form>
+                                </div><!-- Fine Sezione 1 riga 1 (form ricerca 1) -->
+                                <div class="w3-row"  id="s-1_r-2"><!-- Sezione 1 riga 2 (risultati) -->
+                                    <div id="dati-form-1" class="w3-responsive w3-small w3-margin-top w3-margin-bottom"><!-- Tavola 1 -->
+
+                                        <table id="tavola-form-1" style="width: auto; float: left;">
+
+                                        </table>                                        <div class="notatavola" id="dati-form-1-nota">
+                                        </div>
+                                    </div><!-- Fine tavola 1 -->
+                                </div><!-- Fine Sezione 1 riga 2 (risultati) -->
+                                
+                            </div>
+                        </section><!-- Fine sezione -->
+                        <!-- Sezione 2: Sezione download -->
+                        <section id="sezione-2">
+                            <div id="div-sezione-2">
+                                <div class="w3-row sezioni" id="s-2_r-1"><!-- Sezione 2 riga 1 -->
+                                        <!-- Area inclusa -->
+<div id="ad_area-2"><!-- Inizio area download -->
+    <table id="areadownload" class="w3-table w3-left-align">
+        <caption class="w3-left-align" id="ad_titolo-2">
+            I file sono in formato csv per essere facilmente elaborati attraverso l'uso di fogli elettronici e possono essere prelevati nel formato compresso ZIP.        </caption>
+        <thead>
+        </thead>
+        <tbody id="ad_tab-2">
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anni 2002-2025</div>
+            </tr>
+            <tr>
+                <td>Tutti i file</td>
+                <td class="w100">Tutti i file in un unico archivio compresso</td>
+                <td class="w3-center"><a title="Tutti i file: Dati_RCS.zip (zip)" href="../data/rcs/Dati_RCS.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Tutti i file (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2025</div>
+            </tr>
+            <tr>
+                <td>Nascita 2025</td>
+                <td class="w100">Dati per Paese di nascita, anno 2025</td>
+                <td class="w3-center"><a title="Nascita 2025: Dati_RCS_nascita_2025.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2025.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2025 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2025</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2025</td>
+                <td class="w3-center"><a title="Cittadinanza 2025: Dati_RCS_cittadinanza_2025.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2025.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2025 (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2024</div>
+            </tr>
+            <tr>
+                <td>Nascita 2024</td>
+                <td class="w100">Dati per Paese di nascita, anno 2024</td>
+                <td class="w3-center"><a title="Nascita 2024: Dati_RCS_nascita_2024.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2024.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2024 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2024</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2024</td>
+                <td class="w3-center"><a title="Cittadinanza 2024: Dati_RCS_cittadinanza_2024.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2024.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2024 (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2023</div>
+            </tr>
+            <tr>
+                <td>Nascita 2023</td>
+                <td class="w100">Dati per Paese di nascita, anno 2023</td>
+                <td class="w3-center"><a title="Nascita 2023: Dati_RCS_nascita_2023.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2023.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2023 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2023</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2023</td>
+                <td class="w3-center"><a title="Cittadinanza 2023: Dati_RCS_cittadinanza_2023.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2023.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2023 (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2022</div>
+            </tr>
+            <tr>
+                <td>Nascita 2022</td>
+                <td class="w100">Dati per Paese di nascita, anno 2022</td>
+                <td class="w3-center"><a title="Nascita 2022: Dati_RCS_nascita_2022.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2022.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2022 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2022</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2022</td>
+                <td class="w3-center"><a title="Cittadinanza 2022: Dati_RCS_cittadinanza_2022.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2022.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2022 (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2021</div>
+            </tr>
+            <tr>
+                <td>Nascita 2021</td>
+                <td class="w100">Dati per Paese di nascita, anno 2021</td>
+                <td class="w3-center"><a title="Nascita 2021: Dati_RCS_nascita_2021.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2021.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2021 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2021</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2021</td>
+                <td class="w3-center"><a title="Cittadinanza 2021: Dati_RCS_cittadinanza_2021.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2021.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2021 (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2020</div>
+            </tr>
+            <tr>
+                <td>Nascita 2020</td>
+                <td class="w100">Dati per Paese di nascita, anno 2020</td>
+                <td class="w3-center"><a title="Nascita 2020: Dati_RCS_nascita_2020.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2020.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2020 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2020</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2020</td>
+                <td class="w3-center"><a title="Cittadinanza 2020: Dati_RCS_cittadinanza_2020.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2020.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2020 (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2019</div>
+            </tr>
+            <tr>
+                <td>Nascita 2019</td>
+                <td class="w100">Dati per Paese di nascita, anno 2019</td>
+                <td class="w3-center"><a title="Nascita 2019: Dati_RCS_nascita_2019.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2019.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2019 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2019</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2019</td>
+                <td class="w3-center"><a title="Cittadinanza 2019: Dati_RCS_cittadinanza_2019.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2019.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2019 (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2018</div>
+            </tr>
+            <tr>
+                <td>Nascita 2018</td>
+                <td class="w100">Dati per Paese di nascita, anno 2018</td>
+                <td class="w3-center"><a title="Nascita 2018: Dati_RCS_nascita_2018.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2018.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2018 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2018</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2018</td>
+                <td class="w3-center"><a title="Cittadinanza 2018: Dati_RCS_cittadinanza_2018.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2018.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2018 (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2017</div>
+            </tr>
+            <tr>
+                <td>Nascita 2017</td>
+                <td class="w100">Dati per Paese di nascita, anno 2017</td>
+                <td class="w3-center"><a title="Nascita 2017: Dati_RCS_nascita_2017.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2017.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2017 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2017</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2017</td>
+                <td class="w3-center"><a title="Cittadinanza 2017: Dati_RCS_cittadinanza_2017.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2017.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2017 (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2016</div>
+            </tr>
+            <tr>
+                <td>Nascita 2016</td>
+                <td class="w100">Dati per Paese di nascita, anno 2016</td>
+                <td class="w3-center"><a title="Nascita 2016: Dati_RCS_nascita_2016.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2016.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2016 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2016</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2016</td>
+                <td class="w3-center"><a title="Cittadinanza 2016: Dati_RCS_cittadinanza_2016.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2016.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2016 (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2015</div>
+            </tr>
+            <tr>
+                <td>Nascita 2015</td>
+                <td class="w100">Dati per Paese di nascita, anno 2015</td>
+                <td class="w3-center"><a title="Nascita 2015: Dati_RCS_nascita_2015.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2015.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2015 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2015</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2015</td>
+                <td class="w3-center"><a title="Cittadinanza 2015: Dati_RCS_cittadinanza_2015.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2015.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2015 (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2014</div>
+            </tr>
+            <tr>
+                <td>Nascita 2014</td>
+                <td class="w100">Dati per Paese di nascita, anno 2014</td>
+                <td class="w3-center"><a title="Nascita 2014: Dati_RCS_nascita_2014.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2014.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2014 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2014</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2014</td>
+                <td class="w3-center"><a title="Cittadinanza 2014: Dati_RCS_cittadinanza_2014.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2014.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2014 (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2013</div>
+            </tr>
+            <tr>
+                <td>Nascita 2013</td>
+                <td class="w100">Dati per Paese di nascita, anno 2013</td>
+                <td class="w3-center"><a title="Nascita 2013: Dati_RCS_nascita_2013.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2013.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2013 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2013</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2013</td>
+                <td class="w3-center"><a title="Cittadinanza 2013: Dati_RCS_cittadinanza_2013.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2013.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2013 (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2012</div>
+            </tr>
+            <tr>
+                <td>Nascita 2012</td>
+                <td class="w100">Dati per Paese di nascita, anno 2012</td>
+                <td class="w3-center"><a title="Nascita 2012: Dati_RCS_nascita_2012.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2012.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2012 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2012</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2012</td>
+                <td class="w3-center"><a title="Cittadinanza 2012: Dati_RCS_cittadinanza_2012.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2012.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2012 (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2011</div>
+            </tr>
+            <tr>
+                <td>Nascita 2011</td>
+                <td class="w100">Dati per Paese di nascita, anno 2011</td>
+                <td class="w3-center"><a title="Nascita 2011: Dati_RCS_nascita_2011.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2011.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2011 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2011</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2011</td>
+                <td class="w3-center"><a title="Cittadinanza 2011: Dati_RCS_cittadinanza_2011.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2011.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2011 (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2010</div>
+            </tr>
+            <tr>
+                <td>Nascita 2010</td>
+                <td class="w100">Dati per Paese di nascita, anno 2010</td>
+                <td class="w3-center"><a title="Nascita 2010: Dati_RCS_nascita_2010.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2010.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2010 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2010</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2010</td>
+                <td class="w3-center"><a title="Cittadinanza 2010: Dati_RCS_cittadinanza_2010.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2010.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2010 (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2009</div>
+            </tr>
+            <tr>
+                <td>Nascita 2009</td>
+                <td class="w100">Dati per Paese di nascita, anno 2009</td>
+                <td class="w3-center"><a title="Nascita 2009: Dati_RCS_nascita_2009.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2009.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2009 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2009</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2009</td>
+                <td class="w3-center"><a title="Cittadinanza 2009: Dati_RCS_cittadinanza_2009.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2009.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2009 (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2008</div>
+            </tr>
+            <tr>
+                <td>Nascita 2008</td>
+                <td class="w100">Dati per Paese di nascita, anno 2008</td>
+                <td class="w3-center"><a title="Nascita 2008: Dati_RCS_nascita_2008.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2008.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2008 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2008</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2008</td>
+                <td class="w3-center"><a title="Cittadinanza 2008: Dati_RCS_cittadinanza_2008.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2008.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2008 (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2007</div>
+            </tr>
+            <tr>
+                <td>Nascita 2007</td>
+                <td class="w100">Dati per Paese di nascita, anno 2007</td>
+                <td class="w3-center"><a title="Nascita 2007: Dati_RCS_nascita_2007.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2007.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2007 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2007</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2007</td>
+                <td class="w3-center"><a title="Cittadinanza 2007: Dati_RCS_cittadinanza_2007.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2007.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2007 (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2006</div>
+            </tr>
+            <tr>
+                <td>Nascita 2006</td>
+                <td class="w100">Dati per Paese di nascita, anno 2006</td>
+                <td class="w3-center"><a title="Nascita 2006: Dati_RCS_nascita_2006.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2006.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2006 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2006</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2006</td>
+                <td class="w3-center"><a title="Cittadinanza 2006: Dati_RCS_cittadinanza_2006.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2006.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2006 (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2005</div>
+            </tr>
+            <tr>
+                <td>Nascita 2005</td>
+                <td class="w100">Dati per Paese di nascita, anno 2005</td>
+                <td class="w3-center"><a title="Nascita 2005: Dati_RCS_nascita_2005.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2005.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2005 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2005</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2005</td>
+                <td class="w3-center"><a title="Cittadinanza 2005: Dati_RCS_cittadinanza_2005.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2005.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2005 (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2004</div>
+            </tr>
+            <tr>
+                <td>Nascita 2004</td>
+                <td class="w100">Dati per Paese di nascita, anno 2004</td>
+                <td class="w3-center"><a title="Nascita 2004: Dati_RCS_nascita_2004.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2004.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2004 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2004</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2004</td>
+                <td class="w3-center"><a title="Cittadinanza 2004: Dati_RCS_cittadinanza_2004.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2004.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2004 (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2003</div>
+            </tr>
+            <tr>
+                <td>Nascita 2003</td>
+                <td class="w100">Dati per Paese di nascita, anno 2003</td>
+                <td class="w3-center"><a title="Nascita 2003: Dati_RCS_nascita_2003.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2003.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2003 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2003</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2003</td>
+                <td class="w3-center"><a title="Cittadinanza 2003: Dati_RCS_cittadinanza_2003.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2003.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2003 (zip)"></a></td>
+            </tr>
+            <tr>
+                <th class="t_red" colspan="3" scope="colgroup">Anno 2002</div>
+            </tr>
+            <tr>
+                <td>Nascita 2002</td>
+                <td class="w100">Dati per Paese di nascita, anno 2002</td>
+                <td class="w3-center"><a title="Nascita 2002: Dati_RCS_nascita_2002.zip (zip)" href="../data/rcs/Dati_RCS_nascita_2002.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Nascita 2002 (zip)"></a></td>
+            </tr>
+            <tr>
+                <td>Cittadinanza 2002</td>
+                <td class="w100">Dati per Paese di cittadinanza, anno 2002</td>
+                <td class="w3-center"><a title="Cittadinanza 2002: Dati_RCS_cittadinanza_2002.zip (zip)" href="../data/rcs/Dati_RCS_cittadinanza_2002.zip"><img class="fileico" src="../images/zip.png" width="32" height="32" alt="Cittadinanza 2002 (zip)"></a></td>
+            </tr>
+        </tbody>
+    </table>
+</div><!-- Fine area download -->
+                                </div><!-- Fine Sezione 2 riga 1 (form ricerca 2) -->
+                                
+                            </div>
+                        </section><!-- Fine sezione -->
+                        <!-- Sezione 3: Sezione descrizione -->
+                        <section id="sezione-3">
+                            <div id="div-sezione-3">
+                                <div class="w3-row sezioni" id="s-3_r-1"><!-- Sezione 3 riga 1 -->
+                                        <!-- Area inclusa -->
+<div id="ad_area-3" class="w3-container"><!-- Inizio area note -->
+    <div class="l12 m12 s12 testonote">
+    <h3>Popolazione residente per sesso, comune e singola cittadinanza o paese di nascita</h3>
+    <p>I risultati presentati si riferiscono alla popolazione distinta per Comune, sesso e singola cittadinanza o paese di nascita al 1&deg; gennaio, a partire dall&rsquo;anno 2002.</p>
+
+<p>L&rsquo;incrocio tra &quot;cittadinanza&quot; e &quot;paese di nascita&quot; non &egrave; rilasciato, ma pu&ograve; essere richiesto attraverso una elaborazione a pagamento. Il servizio &egrave; disponibile sul <a href="https://contact.istat.it/s/?language=it" target="_blank">Contact Centre</a> dell&#39;Istat, selezionando la voce &quot;Elaborazioni personalizzate&quot;.</p>
+    </div>
+</div><!-- Fine area note -->
+                                </div><!-- Fine Sezione 3 riga 1 (form ricerca 3) -->
+                                
+                            </div>
+                        </section><!-- Fine sezione -->
+                        <!-- Sezione 4: Sezione note -->
+                        <section id="sezione-4">
+                            <div id="div-sezione-4">
+                                <div class="w3-row sezioni" id="s-4_r-1"><!-- Sezione 4 riga 1 -->
+                                        <!-- Area inclusa -->
+<div id="ad_area-4" class="w3-container"><!-- Inizio area note -->
+    <div class="l12 m12 s12 testonote">
+    <h3>Popolazione residente per sesso, comune e singola cittadinanza o paese di nascita</h3>
+    <p>I dati per gli anni 2002-2018 provengono dalla <a href="?i=RIC&amp;l=it">Ricostruzione intercensuaria della popolazione residente per et&agrave;, sesso e comune, anni 2002&ndash;2019</a>.</p>
+
+<p>I dati dal 2019 sono di fonte censuaria.</p>
+
+<p>L&#39;elenco dei Paesi appartenenti all&#39;Unione Europea &egrave; attualizzato a oggi per tutti gli anni di calendario.</p>
+
+<p><a href="../data/ricostruzione/Ricostruzione-popolazione_2002_2018.pdf">Nota informativa sulla ricostruzione della popolazione</a></p>
+
+<p><a href="../data/ricostruzione/Nota_metodologica_Ricostruzione2002_2018.pdf">Nota metodologica sulla ricostruzione della popolazione</a></p>
+    </div>
+</div><!-- Fine area note -->
+                                </div><!-- Fine Sezione 4 riga 1 (form ricerca 4) -->
+                                
+                            </div>
+                        </section><!-- Fine sezione -->
+                    </main>
+                </div><!-- Container corpo applicazione -->
+        </div><!-- Fine container e card esterna -->
+        <!-- Finestra ERRORE -->
+        <div id="errore" class="w3-modal">
+          <div class="w3-modal-content">
+            <header class="w3-container w3-border-bottom w3-red">
+                <p>Errore<span onclick="document.getElementById('errore').style.display='none'" class="w3-button w3-display-topright">&times;</span></p>
+            </header>
+            <div id="erroretesto" class="w3-container w3-responsive w3-margin-right w3-padding-16">
+            </div>
+            <footer class="w3-padding"><div onclick="document.getElementById('errore').style.display='none'" class="w3-button w3-border">Chiudi</div></footer>
+          </div>
+        </div>
+        <!-- Fine ERRORE -->
+        <div class="overlay"></div>
+    </body>
+</html>

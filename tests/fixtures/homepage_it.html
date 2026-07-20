@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="it">
+    <head>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"> 
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.css">
+        <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
+        <script type="text/javascript" src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script type="text/javascript" src="https://code.jquery.com/ui/1.14.1/jquery-ui.min.js"></script>
+        <link rel="stylesheet" href="css/demo-def01.css">
+        <title>Demo - Statistiche demografiche</title>
+        <meta name="description" content="Sito ufficiale dell&rsquo;Istituto Nazionale di Statistica - Istat per la diffusione di statistiche demografiche">
+        <meta name="keywords" content="bilancio demografico, cittadini stranieri, popolazione residente, sesso, età, maschi, femmine, indicatori demografici, tavole di mortalità, demografia, italia, italiana">
+        <meta name="author" content="Silvestro Roberto - Istat">
+    </head>
+    <body class="home">
+        <div class="w3-container w3-card-4"><!-- Container e card esterna -->
+                <!-- Intestazione -->
+                <header id="header" class="w3-row w3-padding">
+                    <a class="skip-link" href='#main'>Vai ai contenuti</a>
+                    <nav id="headernav" class="w3-bar">
+                        <div class="w3-bar-item w3-right w3-border-left">
+                            <a href="?l=en" lang="en" title="English version" class="linkhead" aria-label="Go to the English version">EN</a>
+                        </div>
+                        <div class="w3-bar-item w3-right w3-border-left w3-istat-red linkhead" aria-hidden="true">
+                            IT
+                        </div>
+                        <div class="w3-bar-item w3-right w3-border-left">
+                            <a href="https://www.istat.it/it/note-legali" class="linkhead">Note legali</a>
+                        </div>
+                        <div class="w3-bar-item w3-right w3-border-left">
+                            <a href="https://www.istat.it/it/contatti" class="linkhead">Contatti</a>
+                        </div>
+                    </nav>
+                    <div class="w3-bar w3-border-bottom" id="titoloSito">
+                        <h1 class="w3-bar-item" id="headertext"><a id="linkdemo" href="./?l=it">demo</a></h1>
+                        <a href="https://www.istat.it/" class="linkapp w3-right">
+                            <img alt="Vai al sito Istat" id="logoistat" src="./images/logoIstat.png" class="w3-hide-small w3-bar-item no-pad" aria-label="Vai al sito Istat">
+                            <img alt="Vai al sito Istat" id="logoistatsmall" src="./images/logoIstat-sm.png" class="w3-hide-medium w3-hide-large w3-bar-item w3-right no-pad" aria-label="Vai al sito Istat">
+                        </a>
+                    </div>
+                    <div id="sublogo">
+                        demografia in cifre
+                    </div>
+                </header>
+                <!-- Fine intestazione -->
+            <!-- Presentazione -->
+            <div class="w3-container">
+                <div class="w3-cell-row w3-round-medium presbox">
+                    <div class="w3-container w3-cell w3-cell-middle w3-hide-small w3-hide-medium presentazione">
+                        <img src="./images/HomeBanner.png" class="w3-image" alt=""><!-- Immagine presentazione -->
+                    </div>
+                    <div class="w3-container w3-cell testopres" role="contentinfo">
+                        L&rsquo;Istat mette a disposizione i dati ufficiali più recenti sulla popolazione nei Comuni italiani derivanti dalle indagini effettuate presso gli Uffici di Anagrafe e Stato civile dei Comuni e dal Censimento della Popolazione. Interrogazioni personalizzate (per anno, territorio, cittadinanza, ecc.) permettono di costruire le tabelle di interesse e scaricare i dati in formato rielaborabile. È possibile trovare anche informazioni sui principali fenomeni demografici, come i tassi di natalità e mortalità, le previsioni della popolazione residente, l’indice di vecchiaia, l’età media.
+                    </div>
+                </div>
+            </div>
+            <!-- Fine presentazione -->
+            <!-- ULTIMI AGGIORNAMENTI -->
+            <div id="linknews" class="w3-container" role="complementary" aria-labelledby="newsh2"><!-- Container news -->
+                <header id="newsheader">
+                    <h2 id="newsh2">Ultimi aggiornamenti</h2>
+                </header>
+                <!-- Voce news -->
+                <section class="w3-third" aria-label="Ultimi aggiornamentiNotizia: 07 Luglio 2026"><!-- Notizia -->
+                    <div class="w3-third data-news" aria-label="Data notizia">
+                        <p class="anno">2026</p><p class="giorno">07</p><p class="mese">Luglio</p>
+                    </div>
+                    <div class="w3-rest item-news w3-padding" aria-label="Titolo notizia" aria-labelledby="newsh2">
+                        <a href="app/?i=D7B&l=it&a=2026">
+                        <p class="titolonews">Bilancio demografico mensile</p>
+                        <p class="stitolonews">Bilancio demografico mensile gennaio-aprile 2026, dati provvisori</p>
+                        </a>
+                    </div>
+                </section>
+                <!-- Voce news -->
+                <section class="w3-third" aria-label="Notizia: 08 Giugno 2026"><!-- Notizia -->
+                    <div class="w3-third data-news" aria-label="Data notizia">
+                        <p class="anno">2026</p><p class="giorno">08</p><p class="mese">Giugno</p>
+                    </div>
+                    <div class="w3-rest item-news w3-padding" aria-label="Titolo notizia" aria-labelledby="newsh2">
+                        <a href="app/?i=D7B&l=it&a=2026">
+                        <p class="titolonews">Bilancio demografico mensile</p>
+                        <p class="stitolonews">Bilancio demografico mensile gennaio-marzo 2026, dati provvisori</p>
+                        </a>
+                    </div>
+                </section>
+                <!-- Voce news -->
+                <section class="w3-third" aria-label="Notizia: 08 Maggio 2026"><!-- Notizia -->
+                    <div class="w3-third data-news" aria-label="Data notizia">
+                        <p class="anno">2026</p><p class="giorno">08</p><p class="mese">Maggio</p>
+                    </div>
+                    <div class="w3-rest item-news w3-padding" aria-label="Titolo notizia" aria-labelledby="newsh2">
+                        <a href="app/?i=D7B&l=it&a=2026">
+                        <p class="titolonews">Bilancio demografico mensile</p>
+                        <p class="stitolonews">Bilancio demografico mensile gennaio-febbraio 2026, dati provvisori</p>
+                        </a>
+                    </div>
+                </section>
+            </div><!-- Fine container news -->
+            <main id="main" tabindex="-1" aria-label="Contenuto principale">
+            <!-- Ricerca -->
+            <div class="w3-container"><!-- Container 'Ricerca' -->
+                <a href="app/?i=CDQ&l=it">
+                    <header>
+                        <h2 id="cerca" class="w3-round-medium"><img src="./images/lente.png" alt="">Cerca per variabile, luogo e periodo</h2>
+                    </header>
+                </a>
+            </div><!-- Fine container 'Ricerca' -->
+            <!-- Link navigazione -->
+            <nav id="linknav" class="w3-container" aria-label="scorciatoie"><!-- Container link navigazione -->
+                    <div class="w3-quarter hnav">
+                        <div class="w3-panel navlink">
+                            <a href="#sezione1" class="linksezione">Principali caratteristiche strutturali della popolazione</a>
+                        </div>
+                    </div>
+                    <div class="w3-quarter hnav">
+                        <div class="w3-panel navlink">
+                            <a href="#sezione2" class="linksezione">Dinamica della popolazione</a>
+                        </div>
+                    </div>
+                    <div class="w3-quarter hnav">
+                        <div class="w3-panel navlink">
+                            <a href="#sezione3" class="linksezione">Indicatori demografici</a>
+                        </div>
+                    </div>
+                    <div class="w3-quarter hnav">
+                        <div class="w3-panel navlink">
+                            <a href="#sezione4" class="linksezione">Nascite e fecondità</a>
+                        </div>
+                    </div>
+                    <div class="w3-quarter hnav">
+                        <div class="w3-panel navlink">
+                            <a href="#sezione5" class="linksezione">Decessi e mortalità</a>
+                        </div>
+                    </div>
+                    <div class="w3-quarter hnav">
+                        <div class="w3-panel navlink">
+                            <a href="#sezione6" class="linksezione">Migrazioni interne e internazionali</a>
+                        </div>
+                    </div>
+                    <div class="w3-quarter hnav">
+                        <div class="w3-panel navlink">
+                            <a href="#sezione7" class="linksezione">Scenari demografici</a>
+                        </div>
+                    </div>
+                    <div class="w3-quarter hnav">
+                        <div class="w3-panel navlink">
+                            <a href="#sezione8" class="linksezione">Matrimoni, unioni civili e instabilità coniugale</a>
+                        </div>
+                    </div>
+            </nav><!-- Fine link navigazione -->
+            <nav id="linkmain" aria-label="Menù principale"><!-- Container link navigazione -->
+            <!-- Popolazione residente -->
+            <section class="w3-container mainmenu" aria-labelledby="sezione1"><!-- Container 'Popolazione residente' -->
+                <header class="w3-istat-header">
+                    <h2 id="sezione1" class="sezioneh2" tabindex="-1">Principali caratteristiche strutturali della popolazione</h2>
+                </header>
+                <!-- Link -->
+                <!-- Link Posas -->
+                <div class="w3-col">
+                    <a href="app/?i=POS&l=it">
+                        <h3 class="lnkapp">
+                            Popolazione residente<br>
+                            <span class="lnksub">Popolazione residente per sesso, età e stato civile al 1° gennaio, anni 2019-2026</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link Strasa -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=STR&l=it">
+                        <h3 class="lnkapp">
+                            Popolazione straniera residente<br>
+                            <span class="lnksub">Popolazione straniera residente per sesso ed età al 1° gennaio, anni 2019-2026</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link RCS -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=RCS&l=it">
+                        <h3 class="lnkapp">
+                            Popolazione residente per cittadinanza o paese di nascita<br>
+                            <span class="lnksub">Popolazione residente al 1° gennaio per sesso, comune e singola cittadinanza o paese di nascita dal 2002</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link Ricostruzione 2002-2019 -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=RIC&l=it">
+                        <h3 class="lnkapp">
+                            Popolazione residente 2002-2019<br>
+                            <span class="lnksub">Ricostruzione intercensuaria della popolazione per età, sesso e cittadinanza al 1° gennaio</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link Ricostruzione 1992-2001 -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=R92&l=it">
+                        <h3 class="lnkapp">
+                            Popolazione residente 1992-2001<br>
+                            <span class="lnksub">Ricostruzione intercensuaria della popolazione per età e sesso al 1° gennaio</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link Ricostruzione 1982-1991 -->
+                <div class="w3-col menusep">
+                    <a href="tavole/?t=ricostruzione82&l=it">
+                        <h3 class="lnktab">
+                            Popolazione residente 1982-1991<br>
+                            <span class="lnksub">Ricostruzione intercensuaria della popolazione per età e sesso al 1° gennaio</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link Semi-supercentenari -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=SSC&l=it">
+                        <h3 class="lnkapp">
+                            Popolazione residente di 105 anni e più<br>
+                            <span class="lnksub">Rilevazione della popolazione residente di 105 anni e più, anni 2009-2025</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link PS2 Permessi di soggiorno 1 gen -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=PS2&l=it">
+                        <h3 class="lnkapp">
+                            Permessi di soggiorno dei cittadini non comunitari<br>
+                            <span class="lnksub">Dati al 1° gennaio - Anni 2011-2025</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link Tavole permessi di soggiorno 1 gen -->
+                <div class="w3-col menusep">
+                    <a href="tavole/?t=permessi&l=it">
+                        <h3 class="lnktab">
+                            Permessi di soggiorno dei cittadini non comunitari<br>
+                            <span class="lnksub">Dati al 1° gennaio - Anni 1992-2010</span>
+                        </h3>
+                    </a>
+                </div>
+            </section><!-- Fine container 'Popolazione residente' -->
+            <!-- Dinamica della popolazione -->
+            <section class="w3-container mainmenu" aria-labelledby="sezione2"><!-- Container 'Dinamica della popolazione' -->
+                <header class="w3-istat-header">
+                    <h2 id="sezione2" class="sezioneh2" tabindex="-1">Dinamica della popolazione</h2>
+                </header>
+                <!-- Link -->
+                <!-- Link P2 -->
+                <div class="w3-col">
+                    <a href="app/?i=P02&l=it">
+                        <h3 class="lnkapp">
+                            Bilancio demografico<br>
+                            <span class="lnksub">Bilancio demografico e popolazione residente per sesso al 31 dicembre, anni 2019-2025</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link D7B -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=D7B&l=it">
+                        <h3 class="lnkapp">
+                            Bilancio demografico mensile<br>
+                            <span class="lnksub">Bilancio demografico mensile e popolazione residente per sesso, anni 2019-2026</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link P3 -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=P03&l=it">
+                        <h3 class="lnkapp">
+                            Bilancio demografico popolazione straniera<br>
+                            <span class="lnksub">Bilancio demografico e popolazione residente straniera al 31 dicembre per sesso, anni 2019-2025</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link Acquisizioni di cittadinanza -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=ACQ&l=it">
+                        <h3 class="lnkapp">
+                            Acquisizioni di cittadinanza<br>
+                            <span class="lnksub">Anni 2012-2024</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link PS1 Permessi di soggiorno 1 gen -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=PS1&l=it">
+                        <h3 class="lnkapp">
+                            Permessi di soggiorno dei cittadini non comunitari<br>
+                            <span class="lnksub">Nuovi rilasci nell'anno - Anni 2010-2024</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link Bilancio 2001-2018 -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=RBD&l=it">
+                        <h3 class="lnkapp">
+                            Bilancio della popolazione 2001-2018<br>
+                            <span class="lnksub">Ricostruzione intercensuaria del bilancio demografico per sesso e cittadinanza</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link Bilancio 1991-2001 -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=R91&l=it">
+                        <h3 class="lnkapp">
+                            Bilancio della popolazione 1991-2001<br>
+                            <span class="lnksub">Ricostruzione intercensuaria del bilancio demografico per sesso</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link AIR -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=AIR&l=it">
+                        <h3 class="lnkapp">
+                            Bilancio demografico della popolazione italiana all'estero<br>
+                            <span class="lnksub">Bilancio demografico e popolazione italiana residente all'estero per sesso al 31 dicembre, anni 2022-2024</span>
+                        </h3>
+                    </a>
+                </div>
+            </section><!-- Fine container 'Dinamica della popolazione' -->
+            <!-- Indicatori demografici -->
+            <section class="w3-container mainmenu" aria-labelledby="sezione3"><!-- Container 'Indicatori demografici' -->
+                <header class="w3-istat-header">
+                    <h2 id="sezione3" class="sezioneh2" tabindex="-1">Indicatori demografici</h2>
+                </header>
+                <!-- Link -->
+                <!-- Link Indicatori demografici -->
+                <div class="w3-col">
+                    <a href="tavole/?t=indicatori&l=it">
+                        <h3 class="lnktab">
+                            Indicatori demografici<br>
+                            <span class="lnksub">Indicatori demografici della popolazione residente, anni 2001-2025</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link Mortalità -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=TVM&l=it">
+                        <h3 class="lnkapp">
+                            Tavole di mortalità<br>
+                            <span class="lnksub">Tavole di mortalità della popolazione residente, anni 1974-2025</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link TVA -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=TVA&l=it">
+                        <h3 class="lnkapp">
+                            Tavole attuariali<br>
+                            <span class="lnksub">Tavole attuariali della popolazione residente - Italia, anni 1981-2021</span>
+                        </h3>
+                    </a>
+                </div>
+            </section><!-- Fine container 'Indicatori demografici' -->
+            <!-- Nascite e fecondità -->
+            <section class="w3-container mainmenu" aria-labelledby="sezione4"><!-- Container 'Nascite e fecondità' -->
+                <header class="w3-istat-header">
+                    <h2 id="sezione4" class="sezioneh2" tabindex="-1">Nascite e fecondità</h2>
+                </header>
+                <!-- Link -->
+                <!-- Link Fecondità -->
+                <div class="w3-col">
+                    <a href="app/?i=FE1&l=it">
+                        <h3 class="lnkapp">
+                            Fecondità<br>
+                            <span class="lnksub">Indicatori di fecondità della popolazione residente</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link P4 -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=FE3&l=it">
+                        <h3 class="lnkapp">
+                            Nascite<br>
+                            <span class="lnksub">Nati della popolazione residente, anni 1999-2024</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link Serie mensili delle nascite -->
+                <div class="w3-col menusep">
+                    <a href="tavole/?t=serien&l=it">
+                        <h3 class="lnktab">
+                            Serie mensili delle nascite<br>
+                            <span class="lnksub">Serie mensili delle nascite, anni 2003-2018</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link Intenzioni di fecondità -->
+                <div class="w3-col menusep">
+                    <a href="tavole/?t=intfec&l=it">
+                        <h3 class="lnktab">
+                            Intenzioni di fecondità<br>
+                            <span class="lnksub">Indagine sulle intenzioni di fecondità, numero di figli desiderato e opinioni sulla genitorialità</span>
+                        </h3>
+                    </a>
+                </div>
+            </section><!-- Fine container 'Nascite e fecondità' -->
+            <!-- Decessi e mortalità -->
+            <section class="w3-container mainmenu" aria-labelledby="sezione5"><!-- Container 'Decessi e mortalità' -->
+                <header class="w3-istat-header">
+                    <h2 id="sezione5" class="sezioneh2" tabindex="-1">Decessi e mortalità</h2>
+                </header>
+                <!-- Link -->
+                <!-- Link Decessi -->
+                <div class="w3-col">
+                    <a href="app/?i=ISM&l=it">
+                        <h3 class="lnkapp">
+                            Cancellati dall’anagrafe per decesso<br>
+                            <span class="lnksub">Indicatori sintetici di mortalità della popolazione residente, anni 2011-2024</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link Serie mensili dei decessi -->
+                <div class="w3-col menusep">
+                    <a href="tavole/?t=seried&l=it">
+                        <h3 class="lnktab">
+                            Serie mensili dei decessi<br>
+                            <span class="lnksub">Serie mensili dei decessi, anni 2003-2018</span>
+                        </h3>
+                    </a>
+                </div>
+            </section><!-- Fine container 'Decessi e mortalità' -->
+            <!-- Migrazioni interne e internazionali -->
+            <section class="w3-container mainmenu" aria-labelledby="sezione6"><!-- Container 'Migrazioni interne e internazionali' -->
+                <header class="w3-istat-header">
+                    <h2 id="sezione6" class="sezioneh2" tabindex="-1">Migrazioni interne e internazionali</h2>
+                </header>
+                <!-- Link -->
+                <!-- Link Trasferimenti di residenza -->
+                <div class="w3-col">
+                    <a href="tavole/?t=apr4&l=it">
+                        <h3 class="lnktab">
+                            Trasferimenti di residenza<br>
+                            <span class="lnksub">Migrazioni interne e internazionali della popolazione residente, anni 2002-2024</span>
+                        </h3>
+                    </a>
+                </div>
+            </section><!-- Fine container 'Migrazioni interne e internazionali' -->
+            <!-- Scenari demografici -->
+            <section class="w3-container mainmenu" aria-labelledby="sezione7"><!-- Container 'Scenari demografici' -->
+                <header class="w3-istat-header">
+                    <h2 id="sezione7" class="sezioneh2" tabindex="-1">Scenari demografici</h2>
+                </header>
+                <!-- Link -->
+                <!-- Link Previsioni regionali popolazione -->
+                <div class="w3-col">
+                    <a href="app/?i=PPR&l=it">
+                        <h3 class="lnkapp">
+                            Previsioni della popolazione<br>
+                            <span class="lnksub">Previsioni della popolazione residente per sesso, età e regione, anni 2024-2080</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link Previsioni famiglie -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=PRF&l=it">
+                        <h3 class="lnkapp">
+                            Previsioni delle famiglie<br>
+                            <span class="lnksub">Previsioni delle famiglie per regione, anni 2024-2050</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link Previsioni comunali popolazione -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=PPC&l=it">
+                        <h3 class="lnkapp">
+                            Previsioni comunali della popolazione, base 1/1/2024<br>
+                            <span class="lnksub">Previsioni della popolazione residente per sesso, età e comune, anni 2024-2050</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link Previsioni delle forze di lavoro -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=PFL&l=it">
+                        <h3 class="lnkapp">
+                            Previsioni delle forze di lavoro<br>
+                            <span class="lnksub">Previsioni delle forze di lavoro per ripartizione territoriale - Base 1/1/2024</span>
+                        </h3>
+                    </a>
+                </div>
+            </section><!-- Fine container 'Scenari demografici' -->
+            <!-- Coppie -->
+            <section class="w3-container mainmenu" aria-labelledby="sezione8"><!-- Container 'Coppie' -->
+                <header class="w3-istat-header">
+                    <h2 id="sezione8" class="sezioneh2" tabindex="-1">Matrimoni, unioni civili e instabilità coniugale</h2>
+                </header>
+                <!-- Link -->
+                <!-- Link MA1 -->
+                <div class="w3-col">
+                    <a href="app/?i=MA1&l=it">
+                        <h3 class="lnkapp">
+                            Matrimoni e indicatori di nuzialità<br>
+                            <span class="lnksub">Matrimoni e indicatori di nuzialità, anni 2004-2024</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link MA2 -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=MA2&l=it">
+                        <h3 class="lnkapp">
+                            Matrimoni e sposi - Caratteristiche socio-demografiche<br>
+                            <span class="lnksub">Matrimoni secondo le caratteristiche socio-demografiche degli sposi, anni 2004-2024</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link MA3 -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=MA3&l=it">
+                        <h3 class="lnkapp">
+                            Matrimoni – Cittadinanza<br>
+                            <span class="lnksub">Matrimoni secondo la cittadinanza degli sposi, anni 2004-2024</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link MA4 -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=MA4&l=it">
+                        <h3 class="lnkapp">
+                            Matrimoni - Serie storiche<br>
+                            <span class="lnksub">Serie storiche dei matrimoni al 2024</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link NU1 -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=NU1&l=it">
+                        <h3 class="lnkapp">
+                            Indicatori di primonuzialità - Serie storiche<br>
+                            <span class="lnksub">Serie storiche dal 1990</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link UC1 -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=UC1&l=it">
+                        <h3 class="lnkapp">
+                            Unioni civili - Principali indicatori<br>
+                            <span class="lnksub">Anni 2018-2024</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link UC2 -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=UC2&l=it">
+                        <h3 class="lnkapp">
+                            Unioni civili e uniti civilmente - Caratteristiche socio-demografiche<br>
+                            <span class="lnksub">Anni 2018-2024</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link UC3 -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=UC3&l=it">
+                        <h3 class="lnkapp">
+                            Unioni civili secondo la cittadinanza degli uniti civilmente<br>
+                            <span class="lnksub">Anni 2018-2024</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link UC4 -->
+                <div class="w3-col menusep">
+                    <a href="app/?i=UC4&l=it">
+                        <h3 class="lnkapp">
+                            Unioni civili - Serie storiche<br>
+                            <span class="lnksub">Anni 2018-2024</span>
+                        </h3>
+                    </a>
+                </div>
+                <!-- Link Separazioni e divorzi -->
+                <div class="w3-col menusep">
+                    <a href="tavole/?t=sepdiv&l=it">
+                        <h3 class="lnktab">
+                            Separazioni e divorzi<br>
+                            <span class="lnksub">Rilevazione delle separazioni personali dei coniugi e rilevazione degli scioglimenti e cessazioni degli effetti civili del matrimonio (divorzi), anni 2007-2024</span>
+                        </h3>
+                    </a>
+                </div>
+            </section><!-- Fine container 'Coppie' -->
+            </nav>
+            </main>
+            <!-- FOOTER -->
+            <div class="w3-container w3-margin-top">
+                <footer id="homefooter" class="w3-row w3-padding">
+<p><strong>Istat</strong> | Istituto nazionale di statistica<br>Via Cesare Balbo, 16 – 00184 Roma – tel. +39 06 46731 – codice fiscale 80111810588 – partita IVA 02124831005<br><a href="https://form.agid.gov.it/view/0ba6b5bb-e28d-47de-904d-4c0d289a94c4" class="linkext">Dichiarazione di accessibilità</a> | <a href="https://www.istat.it/it/privacy" class="linkhead">Privacy</a></p>                </footer>
+            </div>
+        </div><!-- Fine container e card esterna -->
+    </body>
+</html>
